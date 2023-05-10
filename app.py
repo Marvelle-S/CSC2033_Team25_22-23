@@ -1,7 +1,11 @@
 from flask import Flask, render_template
+from flask_sqlalchemy import SQLAlchemy
+
 
 app = Flask(__name__)
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///D:\Python Projects\pythonProject\CSC2033_Team25_22-23\Test_Database'
 
+db = SQLAlchemy(app)
 
 # Base Page View
 @app.route('/')
