@@ -1,6 +1,9 @@
 from flask import Flask, render_template
+import secrets
 
 app = Flask(__name__)
+
+app.config['SECRET_KEY'] = secrets.token_hex(16)
 
 
 # Base Page View
