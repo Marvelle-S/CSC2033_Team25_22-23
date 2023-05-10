@@ -1,4 +1,5 @@
-from flask import render_template, Blueprint
+from flask import render_template, Blueprint, request, redirect, url_for
+from userAccount.forms import RegisterForm
 
 userAccount_blueprint = Blueprint('userAccount', __name__, template_folder='templates')
 
@@ -20,4 +21,11 @@ def feed():
 
 @userAccount_blueprint.route('/register')
 def register():
-    return render_template('users/register.html', name="PLACEHOLDER")
+    form = RegisterForm()
+
+    if form.validate_on_submit():
+        print(request.form.get('username'))
+        print(request.form.get('password'))
+        return redirect(url_for('users.login'))
+
+    return render_template('users/register.html', form=form)
