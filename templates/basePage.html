@@ -20,30 +20,18 @@
     <section class="hero is-primary">
 
         <div class="hero-head">
-            <nav class="navbar ">
+            <nav class="navbar">
                 <div class="container">
 
-                   <div class="navbar-start">
-                       <!-- Logo -->
-                        <a href="{{ url_for('index') }}" class="navbar-item">
-                           Home Page
-                        </a>
-                        <a href="{{ url_for('userAccount.feed') }}" class="navbar-item">
-                            Feed [?]
-                        </a>
-                        <a href="{{ url_for('userAccount.profile') }}" class="navbar-item">
-                            Profile [!req account]
-                        </a>
-                        <a href="{{ url_for('userAccount.account') }}" class="navbar-item">
-                            Account [!req account]
-                        </a>
-                        <a href="{{ url_for('userAccount.register') }}" class="navbar-item">
-                            Register [!req no account]
-                        </a>
-                        <a href="{{ url_for('admin.admin') }}" class="navbar-item">
-                            Admin [!req admin]
-                        </a>
-                       <a class="navbar-item">Logout</a>
+                   <div class="navbar-brand">
+                        <!-- Top Left -->
+                       <div id="navbarMenuHeroA" class="navbar-menu">
+                          <div class="navbar-end">
+                            <a class="navbar-item">
+                                <b>[Logo]</b>
+                            </a>
+                          </div>
+                       </div>
 
                        <!-- Spacing Hotbar -->
                       <span class="navbar-burger" data-target="navbarMenuHeroA">
@@ -51,31 +39,27 @@
                         <span></span>
                         <span></span>
                       </span>
-                   </div>
-                   <!-- Menu Items: Top right -->
-                   <div id="navbarMenuHeroA" class="navbar-menu">
-                      <div class="navbar-end">
-                        <p class="navbar-item is-white">
-                            <b>[Extra Menu Space]</b>
-                        </p>
-                      </div>
-                   </div>
+
+                    </div>
+                    <div id="navbarMenuHeroB" class="navbar-menu">
+                        <div class="navbar-end">
+                            <a href="{{ url_for('index') }}" class="navbar-item">Home Page</a>
+                            <a href="{{ url_for('userAccount.feed') }}" class="navbar-item">Feed [?]</a>
+                            <a href="{{ url_for('userAccount.profile') }}" class="navbar-item">Profile [!req account]</a>
+                            <a href="{{ url_for('userAccount.account') }}" class="navbar-item">Account [!req account]</a>
+                            <a href="{{ url_for('userAccount.register') }}" class="navbar-item">Register [!req no account]</a>
+                            <a href="{{ url_for('admin.admin') }}" class="navbar-item">Admin [!req admin]</a>
+                            <a class="navbar-item">Logout</a>
+                        </div>
+                    </div>
                 </div>
             </nav>
         </div>
 
-        <!-- Other page content -->
-
     </section>
 
-    <section class="hero">
-        <div class="hero-body">
-            <div class="container has-text-centered">
-               {% block content %}
-               {% endblock %}
-            </div>
-        </div>
-    </section>
+    {% block content %}
+    {% endblock %}
 </body>
 
 </html>
