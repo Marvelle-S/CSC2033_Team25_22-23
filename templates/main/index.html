@@ -1,17 +1,28 @@
 {% extends "basePage.html" %}
 
 {% block content %}
+
+<style>
+.custom-tile {
+    border-radius: 30px;
+    height: 250px; /* Adjust the height as per your requirements */
+    width: 600px;
+}
+
+</style>
+
 <section class="hero is-halfheight is-primary">
-    <div class="container has-text-centered">
-        <p class="title">
-            Quality Education Website
-        </p>
-        <h2 class="subtitle">
-            Purely a Template
-        </h2>
-        <p>
-            Team 25
-        </p>
+    <div class="container has-text-left">
+        <div class="columns">
+              <div class="column">
+                <p class="title has-text-warning"><strong>
+                    Learn a new life skill today.
+                </strong></p>
+                <h2 class="subtitle">
+                    Key information and support for useful and emerging life skills
+                </h2>
+            </div>
+        </div>
     </div>
 </section>
 <section class="hero is-halfheight">
@@ -23,8 +34,25 @@
             Section 2
         </h2>
     </div>
+
+    <div class="container">
+        <div class="tile is-ancestor">
+            <div class="tile is-parent">
+                <div class="tile is-child box custom-tile notification is-link">
+                    JKJKJ
+                </div>
+            </div>
+                <div class="tile is-parent">
+                    <div class="tile is-child box custom-tile notification is-link">
+                    <!-- Tile 2 content goes here -->
+                    </div>
+            </div>
+        </div>
+    </div>
+
+
 </section>
-<section class="hero is-halfheight">
+<section class="hero is-halfheight is-link">
     <div class="container has-text-centered">
         <p class="title">
             White background, Lime tabs
@@ -33,8 +61,24 @@
             Section 3
         </h2>
     </div>
+
+    <div class="container">
+        <div class="tile is-ancestor">
+            <div class="tile is-parent">
+                <div class="tile is-child custom-tile notification is-primary">
+                    JKJKJ
+                </div>
+            </div>
+            <div class="tile is-parent">
+                <div class="tile is-child custom-tile notification is-primary">
+                <!-- Tile 2 content goes here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
 </section>
-<section class="hero is-halfheight is-info">
+<section class="hero is-halfheight is-primary">
     <div class="container has-text-centered">
         <p class="title">
             Lime background, Primary tabs
@@ -44,14 +88,9 @@
         </h2>
     </div>
 </section>
-<section class="hero is-halfheight is-primary">
-    <div class="container has-text-centered">
-        <p class="title">
-            Primary background, White tabs
-        </p>
-        <h2 class="subtitle">
-            Section 5
-        </h2>
+<section class="hero is-primary">
+    <div class="column is-offset-1 is-size-2 has-text-left is-bold">
+        <p>Contact Us</p>
     </div>
 </section>
 <section class="hero is-halfheight">
