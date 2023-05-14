@@ -1,8 +1,17 @@
+import re
+
 from flask_wtf import FlaskForm
 from wtforms import StringField, SubmitField, PasswordField
+from wtforms.validators import DataRequired, Email, ValidationError, Length, EqualTo
+
+def validate_data(self, data_field):
+    p = re.compile("r'(?=*\d)(?=.*[A-Z])")
+    if not p.match(data_field.data):
+        raise ValidationError("Must contain 1 digit and 1 uppercase letter")
 
 
 class RegisterForm(FlaskForm):
-    username = StringField()
-    password = PasswordField()
+    username = StringField(validators=[DataRequired(), Email()])
+    password = PasswordField(validators=[DataRequired(), Length(min=8, max=15)])
+    confirm_password = PasswordField(validators=[EqualTo('password', message='Both password fields must be equal')])
     submit = SubmitField()

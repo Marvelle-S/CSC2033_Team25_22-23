@@ -19,13 +19,18 @@ def feed():
     return render_template('users/feed.html', name="PLACEHOLDER")
 
 
-@userAccount_blueprint.route('/register')
+@userAccount_blueprint.route('/register', methods=['GET', 'POST'])
 def register():
     form = RegisterForm()
 
     if form.validate_on_submit():
         print(request.form.get('username'))
         print(request.form.get('password'))
-        return redirect(url_for('users.login'))
+        return redirect(url_for('userAccount.login'))
 
     return render_template('users/register.html', form=form)
+
+
+@userAccount_blueprint.route('/login')
+def login():
+    return render_template('users/login.html', name="PLACEHOLDER")
