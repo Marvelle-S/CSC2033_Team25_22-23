@@ -15,3 +15,9 @@ class RegisterForm(FlaskForm):
     password = PasswordField(validators=[DataRequired(), Length(min=8, max=15)])
     confirm_password = PasswordField(validators=[EqualTo('password', message='Both password fields must be equal')])
     submit = SubmitField()
+
+
+class LoginForm(FlaskForm):
+    username = StringField(validators=[DataRequired(), Email()])
+    password = PasswordField(validators=[DataRequired()])
+    submit = SubmitField()
