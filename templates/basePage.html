@@ -31,6 +31,9 @@
                         <a href="{{ url_for('userAccount.feed') }}" class="navbar-item">
                             Feed
                         </a>
+                       <a href="{{ url_for('mentorAccount.create') }}" class="navbar-item">
+                            Create Post
+                        </a>
                         <a href="{{ url_for('userAccount.profile') }}" class="navbar-item">
                             Profile
                         </a>
@@ -40,16 +43,16 @@
                         <a href="{{ url_for('userAccount.register') }}" class="navbar-item">
                             Register
                         </a>
+                        <a href="{{ url_for('admin.admin') }}" class="navbar-item">
+                            Admin
+                        </a>
                         <a href="{{ url_for('userAccount.login') }}" class="navbar-item">
                             Login
                         </a>
                         <a href="" class="navbar-item">
                             Log out
                         </a>
-                        <a href="{{ url_for('admin.admin') }}" class="navbar-item">
-                            Admin
-                        </a>
-                       <a class="navbar-item">Logout</a>
+
 
                        <!-- Spacing Hotbar -->
                       <span class="navbar-burger" data-target="navbarMenuHeroA">
