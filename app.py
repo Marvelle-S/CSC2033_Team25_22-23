@@ -39,9 +39,11 @@ def service_unavailable(error):
 
 from admin.views import admin_blueprint
 from userAccount.views import userAccount_blueprint
+from mentorAccount.views import mentor_blueprint
 
 app.register_blueprint(admin_blueprint)
 app.register_blueprint(userAccount_blueprint)
+app.register_blueprint(mentor_blueprint)
 
 if __name__ == '__main__':
     app.run()
