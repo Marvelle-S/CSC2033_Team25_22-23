@@ -1,1 +1,9 @@
-Flask~=2.3.1
+flask_sqlalchemy
+flask_login
+bcrypt
+Flask
+WTForms
+Flask-WTF
+flask_wtf
+email_validator
+

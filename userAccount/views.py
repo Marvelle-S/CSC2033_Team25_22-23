@@ -1,0 +1,41 @@
+from flask import render_template, Blueprint, request, redirect, url_for
+from userAccount.forms import RegisterForm, LoginForm
+
+userAccount_blueprint = Blueprint('userAccount', __name__, template_folder='templates')
+
+
+@userAccount_blueprint.route('/profile')
+def profile():
+    return render_template('users/profile.html', name="PLACEHOLDER")
+
+
+@userAccount_blueprint.route('/account')
+def account():
+    return render_template('users/account.html', name="PLACEHOLDER")
+
+
+@userAccount_blueprint.route('/feed')
+def feed():
+    return render_template('users/feed.html', name="PLACEHOLDER")
+
+
+@userAccount_blueprint.route('/register', methods=['GET', 'POST'])
+def register():
+    form = RegisterForm()
+
+    if form.validate_on_submit():
+        print(request.form.get('username'))
+        print(request.form.get('password'))
+        return redirect(url_for('userAccount.login'))
+
+    return render_template('users/register.html', form=form)
+
+
+@userAccount_blueprint.route('/login', methods=['GET', 'POST'])
+def login():
+    form = LoginForm()
+
+    if form.validate_on_submit():
+        return redirect(url_for('userAccount/feed'))
+
+    return render_template('users/login.html', form=form)

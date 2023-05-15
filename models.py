@@ -1,0 +1,65 @@
+from app import db, app
+from flask_login import UserMixin
+import bcrypt
+class Blogs(db.Model, UserMixin):
+    __tablename__ = 'Blogs'
+
+    Entry_ID = db.Column(db.Integer, primary_key=True)
+    Blog_ID = db.Column(db.Integer, nullable=False)
+    Blog_Sequence = db.Column(db.Integer, nullable=False)
+    Raw = db.Column(db.Text, nullable=False)
+    Raw_type = db.Column(db.Integer, nullable=False)
+
+    def __init__(self, Blog_ID, Blog_Sequence, Raw, Raw_type):
+        self.Blog_ID = Blog_ID
+        self.Blog_Sequence = Blog_Sequence
+        self.Raw = Raw
+        self.Raw_type = Raw_type
+
+class User(db.Model, UserMixin):
+    __tablename__ = 'Users'
+
+    id = db.Column(db.Integer, primary_key=True)
+    UserAccessLevel = db.Column(db.Integer, nullable=False)
+
+    # User Auth Information
+    email = db.Column(db.String(100), nullable=False)
+    username = db.Column(db.String(100), nullable=False, unique=True)
+    password = db.Column(db.String(100), nullable=False)
+
+    # User Rating Information
+    UserReliability = db.Column(db.Float, nullable=False)
+    UserRating = db.Column(db.Float, nullable=False)
+
+    def __init__(self, UserAccessLevel, email, username, password, UserReliability, UserRating):
+        self.UserAccessLevel = UserAccessLevel
+        self.email = email
+        self.username = username
+        self.password = password
+        self.UserReliability = UserReliability
+        self.UserRating = UserRating
+
+helping_post = Blogs(
+        Blog_ID=0,
+        Blog_Sequence=0,
+        Raw="This is a default post you shouldn't be able to see this",
+        Raw_type=0
+    )
+
+def init_db():
+    with app.app_context():
+        db.drop_all()
+        db.create_all()
+        adminAccount = User(
+            UserAccessLevel=3,
+            email="test@email.com",
+            username="admin",
+            password="admin123",
+            UserReliability=0.0,
+            UserRating=0.0
+            )
+
+        adminAccount.password = bcrypt.hashpw(adminAccount.password.encode('utf-8'), bcrypt.gensalt())
+        db.session.add(adminAccount)
+        db.session.add(helping_post)
+        db.session.commit()
