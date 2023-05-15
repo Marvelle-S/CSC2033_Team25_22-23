@@ -6,7 +6,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Quality Education</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.7.2/css/bulma.min.css" />
+    <link rel="stylesheet" type= "text/css" href="{{ url_for('static',filename='css/customstyle.css') }}" />
 </head>
 
 <body>
@@ -17,42 +17,22 @@
         }
     </style>
 
-    <section class="hero is-warning is-fullheight">
+    <section class="hero is-primary">
 
         <div class="hero-head">
             <nav class="navbar">
                 <div class="container">
 
                    <div class="navbar-brand">
-                       <!-- Logo -->
-                        <a href="{{ url_for('index') }}" class="navbar-item">
-                           Home Page
-                        </a>
-                        <a href="{{ url_for('userAccount.feed') }}" class="navbar-item">
-                            Feed
-                        </a>
-                        <a href="{{ url_for('mentor.create') }}" class="navbar-item">
-                            Create Post
-                        </a>
-                        <a href="{{ url_for('userAccount.profile') }}" class="navbar-item">
-                            Profile
-                        </a>
-                        <a href="{{ url_for('userAccount.account') }}" class="navbar-item">
-                            Account
-                        </a>
-                        <a href="{{ url_for('userAccount.register') }}" class="navbar-item">
-                            Register
-                        </a>
-                        <a href="{{ url_for('admin.admin') }}" class="navbar-item">
-                            Admin
-                        </a>
-                        <a href="{{ url_for('userAccount.login') }}" class="navbar-item">
-                            Login
-                        </a>
-                        <a href="" class="navbar-item">
-                            Log out
-                        </a>
 
+                        <!-- Top Left -->
+                       <div id="navbarMenuHeroA" class="navbar-menu">
+                          <div class="navbar-end">
+                            <a class="navbar-item">
+                                <b>[Logo]</b>
+                            </a>
+                          </div>
+                       </div>
 
                        <!-- Spacing Hotbar -->
                       <span class="navbar-burger" data-target="navbarMenuHeroA">
@@ -60,27 +40,27 @@
                         <span></span>
                         <span></span>
                       </span>
+
                     </div>
-                    <!-- Menu Items: Top right -->
-                    <div id="navbarMenuHeroA" class="navbar-menu">
-                      <div class="navbar-end">
-                        <p class="navbar-item is-white">
-                            <h6><b>[Extra Menu Space]</b></h6>
-                        </p>
-                      </div>
+                    <div id="navbarMenuHeroB" class="navbar-menu">
+                        <div class="navbar-end">
+                            <a href="{{ url_for('index') }}" class="navbar-item">Home Page</a>
+                            <a href="{{ url_for('userAccount.feed') }}" class="navbar-item">Feed [?]</a>
+                            <a href="{{ url_for('userAccount.profile') }}" class="navbar-item">Profile [!req account]</a>
+                            <a href="{{ url_for('userAccount.account') }}" class="navbar-item">Account [!req account]</a>
+                            <a href="{{ url_for('userAccount.register') }}" class="navbar-item">Register [!req no account]</a>
+                            <a href="{{ url_for('admin.admin') }}" class="navbar-item">Admin [!req admin]</a>
+                            <a class="navbar-item">Logout</a>
+                        </div>
                     </div>
                 </div>
             </nav>
         </div>
 
-        <!-- Other page content -->
-        <div class="hero-body">
-            <div class="container has-text-centered">
-               {% block content %}
-               {% endblock %}
-            </div>
-        </div>
     </section>
+
+    {% block content %}
+    {% endblock %}
 </body>
 
 </html>

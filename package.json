@@ -1,0 +1,17 @@
+{
+  "name": "csc_team25_22-23",
+  "version": "1.0.0",
+  "main": "static/sass/customstyle.scss",
+  "devDependencies": {
+    "bulma": "^0.9.4",
+    "node-sass": "^8.0.0"
+  },
+  "scripts": {
+  "css-build": "node-sass --omit-source-map-url sass/customstyle.scss static/css/customstyle.css",
+  "css-watch": "npm run css-build -- --watch",
+  "start": "npm run css-watch"
+	},
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}
