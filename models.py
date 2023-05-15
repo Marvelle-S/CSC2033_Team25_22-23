@@ -1,8 +1,23 @@
 from app import db, app
 from flask_login import UserMixin
 import bcrypt
+class Blogs(db.Model, UserMixin):
+    __tablename__ = 'Blogs'
+
+    Entry_ID = db.Column(db.Integer, primary_key=True)
+    Blog_ID = db.Column(db.Integer, nullable=False)
+    Blog_Sequence = db.Column(db.Integer, nullable=False)
+    Raw = db.Column(db.Text, nullable=False)
+    Raw_type = db.Column(db.Integer, nullable=False)
+
+    def __init__(self, Blog_ID, Blog_Sequence, Raw, Raw_type):
+        self.Blog_ID = Blog_ID
+        self.Blog_Sequence = Blog_Sequence
+        self.Raw = Raw
+        self.Raw_type = Raw_type
+
 class User(db.Model, UserMixin):
-    __tablename = 'Users'
+    __tablename__ = 'Users'
 
     id = db.Column(db.Integer, primary_key=True)
     UserAccessLevel = db.Column(db.Integer, nullable=False)
@@ -24,6 +39,12 @@ class User(db.Model, UserMixin):
         self.UserReliability = UserReliability
         self.UserRating = UserRating
 
+helping_post = Blogs(
+        Blog_ID=0,
+        Blog_Sequence=0,
+        Raw="This is a default post you shouldn't be able to see this",
+        Raw_type=0
+    )
 
 def init_db():
     with app.app_context():
@@ -32,11 +53,13 @@ def init_db():
         adminAccount = User(
             UserAccessLevel=3,
             email="test@email.com",
-            username="admin",  # You will need to implement this function to generate a unique username for the user
+            username="admin",
             password="admin123",
-            UserReliability=0.0,  # You can set the user's reliability and rating to default values if desired
+            UserReliability=0.0,
             UserRating=0.0
             )
+
         adminAccount.password = bcrypt.hashpw(adminAccount.password.encode('utf-8'), bcrypt.gensalt())
         db.session.add(adminAccount)
+        db.session.add(helping_post)
         db.session.commit()
