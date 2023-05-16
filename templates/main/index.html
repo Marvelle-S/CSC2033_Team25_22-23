@@ -3,107 +3,136 @@
 {% block content %}
 
 
-<style>
-.custom-tile {
-    border-radius: 30px;
-    height: 250px; /* Adjust the height as per your requirements */
-    width: 600px;
-}
+    <style>
+        .custom-tile {
+            border-radius: 30px;
+            height: 250px; /* Adjust the height as per your requirements */
+            width: 600px;
+        }
 
-</style>
+        .student-line {
+            position: relative;
+            width: 600px;
+            left: -24px;
+            top: -15px
+        }
 
-<section class="hero is-halfheight is-primary">
-    <div class= "rectangle-1">
-    <h1 class="learn-a-new-l1fe-skill-today">Learn a new life <br />skill today.</h1>
-    <p class="surname abeezee-normal-white-30px">Key information and support for useful and emerging life skills</p>
-    <div class="start-button">
-        <div class=overlap-group-1">
-            <div class="get-started abeezee-normal-white-30px">GET STARTED</div>
-        </div>
-    </div>
-    <div class="have-an-account abeezee-normal-white-25px">Have an account?</div>
-    <div class="log-in abeezee-normal-white-25px">Log In</div>
-    </div>
-</section>
-                                                 
-<section class="hero is-halfheight">
-    <div class="container has-text-centered">
-        <p class="title">
-            Primary background, White tabs
-        </p>
-        <h2 class="subtitle">
-            Section 2
-        </h2>
-    </div>
+        .browse-topic-text {
+            position: relative;
+            font-size: 140%;
+            left: 40px;
+            top: -5px;
 
-    <div class="container">
-        <div class="tile is-ancestor">
-            <div class="tile is-parent">
-                <div class="tile is-child box custom-tile notification is-link">
-                    JKJKJ
+        }
+
+        .browse-topic-line {
+            position: relative;
+            width: 400px;
+            top: -15px;
+            left: 30px;
+        }
+
+    </style>
+
+    <section class="hero is-halfheight is-primary">
+        <div class="rectangle-1">
+            <h1 class="learn-a-new-l1fe-skill-today">Learn a new life <br/>skill today.</h1>
+            <p class="surname abeezee-normal-white-30px">Key information and support for useful and emerging life
+                skills</p>
+            <div class="start-button">
+                <div class=overlap-group-1">
+                    <div class="get-started abeezee-normal-white-30px">GET STARTED</div>
                 </div>
             </div>
+            <div class="have-an-account abeezee-normal-white-25px">Have an account?</div>
+            <div class="log-in abeezee-normal-white-25px">Log In</div>
+        </div>
+    </section>
+
+
+    <section class="hero is-halfheight is-link">
+        <div class="container has-text-centered">
+            <p class="title">
+                White background, Lime tabs
+            </p>
+            <h2 class="subtitle">
+                Section 3
+            </h2>
+        </div>
+
+        <div class="container">
+            <div class="tile is-ancestor">
                 <div class="tile is-parent">
-                    <div class="tile is-child box custom-tile notification is-link">
-                    <!-- Tile 2 content goes here -->
+                    <div class="tile is-child custom-tile notification is-primary ">
+                        <p class="student-word has-text-centered" style="font-size: 170%; font-stretch: extra-expanded">
+                            STUDENTS</p>
+                        <hr class="student-line">
+                        <a class="browse-topic-text" href="{{ url_for('userAccount.browsetopic') }}" target="_self"
+                           style="text-decoration: none;">Browse Topic</a>
+                        <hr class="browse-topic-line">
                     </div>
-            </div>
-        </div>
-    </div>
-
-
-</section>
-<section class="hero is-halfheight is-link">
-    <div class="container has-text-centered">
-        <p class="title">
-            White background, Lime tabs
-        </p>
-        <h2 class="subtitle">
-            Section 3
-        </h2>
-    </div>
-
-    <div class="container">
-        <div class="tile is-ancestor">
-            <div class="tile is-parent">
-                <div class="tile is-child custom-tile notification is-primary">
-                    JKJKJ
                 </div>
-            </div>
-            <div class="tile is-parent">
-                <div class="tile is-child custom-tile notification is-primary">
-                <!-- Tile 2 content goes here -->
+                <div class="tile is-parent">
+                    <div class="tile is-child custom-tile notification is-primary">
+                        <!-- Tile 2 content goes here -->
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
-</section>
-<section class="hero is-halfheight is-primary">
-    <div class="container has-text-centered">
-        <p class="title">
-            Lime background, Primary tabs
-        </p>
-        <h2 class="subtitle">
-            Section 4
-        </h2>
-    </div>
-</section>
-<section class="hero is-primary">
-    <div class="column is-offset-1 is-size-2 has-text-left is-bold">
-        <p>Contact Us</p>
-    </div>
-</section>
-<section class="hero is-halfheight">
-    <div class="container has-text-centered">
-        <p class="title">
-            Primary header tab, Lime banner
-        </p>
-        <h2 class="subtitle">
-            Section 6
-        </h2>
-    </div>
-</section>
+
+    </section>
+    <section class="hero is-halfheight is-link">
+        <div class="container has-text-centered">
+            <p class="title">
+                White background, Lime tabs
+            </p>
+            <h2 class="subtitle">
+                Section 3
+            </h2>
+        </div>
+
+        <div class="container">
+            <div class="tile is-ancestor">
+                <div class="tile is-parent">
+                    <div class="tile is-child custom-tile notification is-primary">
+                        JKJKJ
+                    </div>
+                </div>
+                <div class="tile is-parent">
+                    <div class="tile is-child custom-tile notification is-primary">
+                        <!-- Tile 2 content goes here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+    <section class="hero is-halfheight is-primary">
+        <div class="container has-text-centered">
+            <p class="title">
+                Lime background, Primary tabs
+            </p>
+            <h2 class="subtitle">
+                Section 4
+            </h2>
+        </div>
+    </section>
+    <section class="hero is-primary">
+        <div class="column is-offset-1 is-size-2 has-text-left is-bold">
+            <p>Contact Us</p>
+        </div>
+    </section>
+    <section class="hero is-halfheight">
+        <div class="container has-text-centered">
+            <p class="title">
+                Primary header tab, Lime banner
+            </p>
+            <h2 class="subtitle">
+                Section 6
+            </h2>
+        </div>
+    </section>
 
 {% endblock %}
 
