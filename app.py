@@ -8,7 +8,7 @@ file_path = os.path.abspath(os.getcwd())+"\\Test_Database.db"
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///../database.sqlite3'
 
-db = SQLAlchemy(app)
+# db = SQLAlchemy(app)
 
 app.config['SECRET_KEY'] = secrets.token_hex(16)
 
