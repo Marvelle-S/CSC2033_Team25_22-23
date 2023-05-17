@@ -36,6 +36,6 @@ def login():
     form = LoginForm()
 
     if form.validate_on_submit():
-        return redirect(url_for('userAccount/feed'))
+        return redirect(url_for('userAccount.feed'))
 
     return render_template('users/login.html', form=form)
