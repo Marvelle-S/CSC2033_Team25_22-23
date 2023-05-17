@@ -39,3 +39,7 @@ def login():
         return redirect(url_for('userAccount/feed'))
 
     return render_template('users/login.html', form=form)
+
+@userAccount_blueprint.route('/browsetopic')
+def browsetopic():
+    return render_template('main/student/browsetopic.html', name="PLACEHOLDER")
