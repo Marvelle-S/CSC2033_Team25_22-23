@@ -6,6 +6,15 @@
       <h3 class="title is-3">Register</h3>
       <div class="box">
           <form method="POST">
+            <div class="field">
+                  {{ form.csrf_token() }}
+                  <div class="control">
+                      {{ form.email(class="input", placeholder="Email") }}
+                      {% for error in form.email.errors %}
+                          {{ error }}
+                      {% endfor %}
+                  </div>
+              </div>
               <div class="field">
                   {{ form.csrf_token() }}
                   <div class="control">

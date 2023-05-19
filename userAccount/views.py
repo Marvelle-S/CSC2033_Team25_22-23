@@ -1,5 +1,7 @@
 from flask import render_template, Blueprint, request, redirect, url_for
 from userAccount.forms import RegisterForm, LoginForm
+from models import User
+from database import db
 
 userAccount_blueprint = Blueprint('userAccount', __name__, template_folder='templates')
 
@@ -26,6 +28,18 @@ def register():
     if form.validate_on_submit():
         print(request.form.get('username'))
         print(request.form.get('password'))
+
+        user = User.query.filter_by(username=form.username.data).first()
+
+        new_user = User(UserAccessLevel=1,
+                        email=form.email.data,
+                        username=form.username.data,
+                        password=form.password.data,
+                        UserReliability=0.0,
+                        UserRating=0.0)
+        db.session.add(new_user)
+        db.session.commit()
+
         return redirect(url_for('userAccount.login'))
 
     return render_template('users/register.html', form=form)
@@ -39,6 +53,7 @@ def login():
         return redirect(url_for('userAccount.feed'))
 
     return render_template('users/login.html', form=form)
+
 
 @userAccount_blueprint.route('/browsetopic')
 def browsetopic():

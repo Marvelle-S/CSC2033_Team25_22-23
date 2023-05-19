@@ -2,13 +2,14 @@ from flask import Flask, render_template
 import secrets
 from flask_sqlalchemy import SQLAlchemy
 import os
+from database import db
 
 file_path = os.path.abspath(os.getcwd())+"\\Test_Database.db"
 
-app = Flask(__name__, instance_path='/Users/jennifergrace/PycharmProjects/CSC2033_Team25_22-23/instance')
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///../database.sqlite3'
+app = Flask(__name__)
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:////Users/jennifergrace/PycharmProjects/CSC2033_Team25_22-23_1/database.sqlite3'
 
-db = SQLAlchemy(app)
+db.init_app(app)
 
 app.config['SECRET_KEY'] = secrets.token_hex(16)
 
@@ -48,14 +49,15 @@ def internal_error(error):
 def service_unavailable(error):
     return render_template('error_pages/503.html'), 503
 
-from admin.views import admin_blueprint
-from userAccount.views import userAccount_blueprint
-from mentorAccount.views import mentor_blueprint
 
-app.register_blueprint(admin_blueprint)
-app.register_blueprint(userAccount_blueprint)
-app.register_blueprint(mentor_blueprint)
 
 
 if __name__ == '__main__':
+    from admin.views import admin_blueprint
+    from userAccount.views import userAccount_blueprint
+    from mentorAccount.views import mentor_blueprint
+
+    app.register_blueprint(admin_blueprint)
+    app.register_blueprint(userAccount_blueprint)
+    app.register_blueprint(mentor_blueprint)
     app.run()
