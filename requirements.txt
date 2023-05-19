@@ -6,4 +6,5 @@ WTForms
 Flask-WTF
 flask_wtf
 email_validator
+flask_login
 

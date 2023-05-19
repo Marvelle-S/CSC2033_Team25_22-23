@@ -1,7 +1,9 @@
+import bcrypt
 from flask import render_template, Blueprint, request, redirect, url_for, flash
 from userAccount.forms import RegisterForm, LoginForm
 from models import User
 from database import db
+from flask_login import login_user, logout_user, login_required, current_user
 
 userAccount_blueprint = Blueprint('userAccount', __name__, template_folder='templates')
 
@@ -55,7 +57,23 @@ def login():
     form = LoginForm()
 
     if form.validate_on_submit():
-        return redirect(url_for('userAccount.feed'))
+        user = User.query.filter_by(email=form.email.data).first()
+
+        if not user or not bcrypt.checkpw(form.password.data.encode('utf-8'), user.password):
+            flash('Please check your login details and try again')
+            return render_template('userAccount/login.html', form=form)
+        else:
+            login_user(user)
+            user_role = current_user.UserAccessLevel
+            if user_role == 0:
+                return redirect(url_for('index'))
+            if user_role == 1:
+                return redirect(url_for('index'))
+            if user_role == 3:
+                return redirect(url_for('admin.admin'))
+
+            else:
+                return redirect(url_for('index'))
 
     return render_template('users/login.html', form=form)
 
