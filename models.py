@@ -37,7 +37,7 @@ class User(db.Model, UserMixin):
         self.email = email
         self.first_name = first_name
         self.last_name = last_name
-        self.password = password
+        self.password = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt())
         self.UserReliability = UserReliability
         self.UserRating = UserRating
 
@@ -62,7 +62,7 @@ def init_db():
             UserRating=0.0
             )
 
-        adminAccount.password = bcrypt.hashpw(adminAccount.password.encode('utf-8'), bcrypt.gensalt())
+        #adminAccount.password = bcrypt.hashpw(adminAccount.password.encode('utf-8'), bcrypt.gensalt())
         db.session.add(adminAccount)
         db.session.add(helping_post)
         db.session.commit()

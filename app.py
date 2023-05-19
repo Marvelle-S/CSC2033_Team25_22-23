@@ -3,6 +3,7 @@ import secrets
 from flask_sqlalchemy import SQLAlchemy
 import os
 from database import db
+from flask_login import LoginManager, current_user
 
 file_path = os.path.abspath(os.getcwd())+"\\Test_Database.db"
 
@@ -51,7 +52,6 @@ def service_unavailable(error):
 
 
 
-
 if __name__ == '__main__':
     from admin.views import admin_blueprint
     from userAccount.views import userAccount_blueprint
@@ -60,4 +60,17 @@ if __name__ == '__main__':
     app.register_blueprint(admin_blueprint)
     app.register_blueprint(userAccount_blueprint)
     app.register_blueprint(mentor_blueprint)
+
+    login_manager = LoginManager()
+    login_manager.login_view = 'userAccount.login'
+    login_manager.init_app(app)
+
+    from models import User
+
+
+    @login_manager.user_loader
+    def load_user(id):
+        return User.query.get(int(id))
+
+
     app.run()

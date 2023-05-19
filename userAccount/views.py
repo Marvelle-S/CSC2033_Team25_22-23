@@ -28,8 +28,6 @@ def register():
     form = RegisterForm()
 
     if form.validate_on_submit():
-        print(request.form.get('username'))
-        print(request.form.get('password'))
 
         user = User.query.filter_by(email=form.email.data).first()
 
