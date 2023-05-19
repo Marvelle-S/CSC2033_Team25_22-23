@@ -10,3 +10,8 @@ def create():
 
     return render_template('mentor/create.html', form=form)
 
+
+@mentor_blueprint.route('/mentor_homepage')
+def mentor_homepage():
+    return render_template('mentor/mentor_homepage.html')
+

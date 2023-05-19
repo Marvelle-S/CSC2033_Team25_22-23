@@ -23,6 +23,12 @@ def feed():
     return render_template('users/feed.html', name="PLACEHOLDER")
 
 
+@userAccount_blueprint.route('/student_homepage')
+def student_homepage():
+    return render_template('student/student_homepage.html')
+
+
+
 @userAccount_blueprint.route('/register', methods=['GET', 'POST'])
 def register():
     form = RegisterForm()
@@ -64,9 +70,9 @@ def login():
             login_user(user)
             user_role = current_user.UserAccessLevel
             if user_role == 0:
-                return redirect(url_for('index'))
+                return redirect(url_for('userAccount.student_homepage'))
             if user_role == 1:
-                return redirect(url_for('index'))
+                return redirect(url_for('mentor.mentor_homepage'))
             if user_role == 3:
                 return redirect(url_for('admin.admin'))
 
@@ -78,4 +84,4 @@ def login():
 
 @userAccount_blueprint.route('/browsetopic')
 def browsetopic():
-    return render_template('main/student/browsetopic.html', name="PLACEHOLDER")
+    return render_template('student/browsetopic.html')
