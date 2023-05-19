@@ -1,0 +1,167 @@
+{% extends "basePage.html" %}
+
+{% block content %}
+    <style>
+        form.search-bar input[type=text] {
+
+            padding: 5px;
+            font-size: 17px;
+            border: 1px solid grey;
+            float: left;
+            width: 90%;
+            background: white;
+        }
+
+        form.search-bar button {
+            float: left;
+            width: 5%;
+            padding: 6px;
+            color: black;
+            font-size: 17px;
+            border: none;
+            cursor: pointer;
+            background: none;
+        }
+    </style>
+
+    <div style="height: 80px;">
+        <link rel="stylesheet"
+              href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+        <form class="search-bar" action=""
+              style="position:relative;left: 40px; top: 30px; justify-items: center">
+            <input type="text" placeholder="What would you like to learn today?">
+            <button style="position:relative;left: -60px" type="submit"><i class="fa fa-search"></i></button>
+        </form>
+    </div>
+
+    <div class="search-by-keyword" style="position:relative;left:50px; top:10px; height: 40px">
+        <p>Search by keywords:</p>
+    </div>
+
+    <div style="height: 300px;">
+        <section>
+            <div class="container">
+                <div class="tile is-ancestor has-text-centered">
+                    <div class="tile is-parent">
+                        <div class="tile is-child custom-tile notification">
+                            <img src="" alt="picture">
+                            <div>
+                                <h2> Title of the post 1</h2>
+                                <p>Description of the post</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tile is-parent">
+                        <div class="tile is-child custom-tile notification">
+                            <img src="" alt="picture">
+                            <div>
+                                <h2> Title of the post 2</h2>
+                                <p>Description of the post</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tile is-parent">
+                        <div class="tile is-child custom-tile notification">
+                            <img src="" alt="picture">
+                            <div>
+                                <h2> Title of the post 3</h2>
+                                <p>Description of the post</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tile is-ancestor has-text-centered">
+                    <div class="tile is-parent">
+                        <div class="tile is-child custom-tile notification">
+                            <img src="" alt="picture">
+                            <div>
+                                <h2> Title of the post 4</h2>
+                                <p>Description of the post</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tile is-parent">
+                        <div class="tile is-child custom-tile notification">
+                            <img src="" alt="picture">
+                            <div>
+                                <h2> Title of the post 5</h2>
+                                <p>Description of the post</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tile is-parent">
+                        <div class="tile is-child custom-tile notification">
+                            <img src="" alt="picture">
+                            <div>
+                                <h2> Title of the post 6</h2>
+                                <p>Description of the post</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tile is-ancestor has-text-centered">
+                    <div class="tile is-parent">
+                        <div class="tile is-child custom-tile notification">
+                            <img src="" alt="picture">
+                            <div>
+                                <h2> Title of the post 7</h2>
+                                <p>Description of the post</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tile is-parent">
+                        <div class="tile is-child custom-tile notification">
+                            <img src="" alt="picture">
+                            <div>
+                                <h2> Title of the post 8</h2>
+                                <p>Description of the post</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tile is-parent">
+                        <div class="tile is-child custom-tile notification">
+                            <img src="" alt="picture">
+                            <div>
+                                <h2> Title of the post 9</h2>
+                                <p>Description of the post</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tile is-ancestor has-text-centered">
+                    <div class="tile is-parent">
+                        <div class="tile is-child custom-tile notification">
+                            <img src="" alt="picture">
+                            <div>
+                                <h2>Title of the post 10</h2>
+                                <p>Description of the post</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tile is-parent">
+                        <div class="tile is-child custom-tile notification">
+                            <img src="" alt="picture">
+                            <div>
+                                <h2> Title of the post 11</h2>
+                                <p>Description of the post</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tile is-parent">
+                        <div class="tile is-child custom-tile notification">
+                            <img src="" alt="picture">
+                            <div>
+                                <h2> Title of the post 12</h2>
+                                <p>Description of the post</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </div>
+{% endblock %}
