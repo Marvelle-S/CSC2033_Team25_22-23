@@ -1,7 +1,7 @@
 import re
 
 from flask_wtf import FlaskForm
-from wtforms import StringField, SubmitField, PasswordField
+from wtforms import StringField, SubmitField, PasswordField, SelectField
 from wtforms.validators import DataRequired, Email, ValidationError, Length, EqualTo
 
 def validate_data(self, data_field):
@@ -12,7 +12,9 @@ def validate_data(self, data_field):
 
 class RegisterForm(FlaskForm):
     email = StringField(validators=[DataRequired(), Email()])
-    username = StringField(validators=[DataRequired()])
+    first_name = StringField(validators=[DataRequired()])
+    last_name = StringField(validators=[DataRequired()])
+    role = SelectField('Dropdown', choices=[(0, 'Student'), (1, 'Mentor')])
     password = PasswordField(validators=[DataRequired(), Length(min=8, max=15)])
     confirm_password = PasswordField(validators=[EqualTo('password', message='Both password fields must be equal')])
     submit = SubmitField()

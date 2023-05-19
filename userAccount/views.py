@@ -1,4 +1,4 @@
-from flask import render_template, Blueprint, request, redirect, url_for
+from flask import render_template, Blueprint, request, redirect, url_for, flash
 from userAccount.forms import RegisterForm, LoginForm
 from models import User
 from database import db
@@ -29,11 +29,16 @@ def register():
         print(request.form.get('username'))
         print(request.form.get('password'))
 
-        user = User.query.filter_by(username=form.username.data).first()
+        user = User.query.filter_by(email=form.email.data).first()
 
-        new_user = User(UserAccessLevel=1,
+        if user:
+            flash('Email address already exists')
+            return render_template('users/register.html', form=form)
+
+        new_user = User(first_name=form.first_name.data,
+                        last_name=form.last_name.data,
                         email=form.email.data,
-                        username=form.username.data,
+                        UserAccessLevel=form.role.data,
                         password=form.password.data,
                         UserReliability=0.0,
                         UserRating=0.0)

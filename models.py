@@ -24,17 +24,19 @@ class User(db.Model, UserMixin):
 
     # User Auth Information
     email = db.Column(db.String(100), nullable=False)
-    username = db.Column(db.String(100), nullable=False, unique=True)
+    first_name = db.Column(db.String(100), nullable=False, unique=True)
+    last_name = db.Column(db.String(100), nullable=False, unique=True)
     password = db.Column(db.String(100), nullable=False)
 
     # User Rating Information
     UserReliability = db.Column(db.Float, nullable=False)
     UserRating = db.Column(db.Float, nullable=False)
 
-    def __init__(self, UserAccessLevel, email, username, password, UserReliability, UserRating):
+    def __init__(self, UserAccessLevel, email, first_name, last_name, password, UserReliability, UserRating):
         self.UserAccessLevel = UserAccessLevel
         self.email = email
-        self.username = username
+        self.first_name = first_name
+        self.last_name = last_name
         self.password = password
         self.UserReliability = UserReliability
         self.UserRating = UserRating
@@ -52,8 +54,9 @@ def init_db():
         db.create_all()
         adminAccount = User(
             UserAccessLevel=3,
+            first_name="Admin",
+            last_name=" ",
             email="test@email.com",
-            username="admin",
             password="admin123",
             UserReliability=0.0,
             UserRating=0.0
