@@ -4,6 +4,7 @@ from userAccount.forms import RegisterForm, LoginForm
 from models import User
 from database import db
 from flask_login import login_user, logout_user, login_required, current_user
+from app import requires_roles
 
 userAccount_blueprint = Blueprint('userAccount', __name__, template_folder='templates')
 
@@ -11,6 +12,12 @@ userAccount_blueprint = Blueprint('userAccount', __name__, template_folder='temp
 @userAccount_blueprint.route('/profile')
 @login_required
 def profile():
+    user_role = current_user.UserAccessLevel
+    if user_role == 0:
+        return render_template('student/student_profile.html')
+    elif user_role == 1:
+        return render_template('mentor/mentor_profile.html')
+
     return render_template('users/profile.html', name="PLACEHOLDER")
 
 
@@ -27,6 +34,7 @@ def feed():
 
 @userAccount_blueprint.route('/student_homepage')
 @login_required
+@requires_roles(0)
 def student_homepage():
     return render_template('student/student_homepage.html')
 
@@ -87,6 +95,7 @@ def login():
 
 @userAccount_blueprint.route('/browsetopic')
 @login_required
+@requires_roles(0)
 def browsetopic():
     return render_template('student/browsetopic.html')
 

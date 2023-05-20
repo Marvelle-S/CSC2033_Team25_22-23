@@ -4,6 +4,7 @@ from flask_sqlalchemy import SQLAlchemy
 import os
 from database import db
 from flask_login import LoginManager, current_user
+from functools import wraps
 
 file_path = os.path.abspath(os.getcwd())+"\\Test_Database.db"
 
@@ -14,6 +15,18 @@ db.init_app(app)
 
 app.config['SECRET_KEY'] = secrets.token_hex(16)
 
+
+def requires_roles(*roles):
+    def wrapper(f):
+        @wraps(f)
+        def wrapped(*args, **kwargs):
+
+            if current_user.UserAccessLevel not in roles:
+                return render_template('errors/403.html')
+
+            return f(*args, **kwargs)
+        return wrapped
+    return wrapper
 
 # Base Page View
 @app.route('/')
