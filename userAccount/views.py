@@ -9,6 +9,7 @@ userAccount_blueprint = Blueprint('userAccount', __name__, template_folder='temp
 
 
 @userAccount_blueprint.route('/profile')
+@login_required
 def profile():
     return render_template('users/profile.html', name="PLACEHOLDER")
 
@@ -19,11 +20,13 @@ def account():
 
 
 @userAccount_blueprint.route('/feed')
+@login_required
 def feed():
     return render_template('users/feed.html', name="PLACEHOLDER")
 
 
 @userAccount_blueprint.route('/student_homepage')
+@login_required
 def student_homepage():
     return render_template('student/student_homepage.html')
 
@@ -83,5 +86,13 @@ def login():
 
 
 @userAccount_blueprint.route('/browsetopic')
+@login_required
 def browsetopic():
     return render_template('student/browsetopic.html')
+
+
+@userAccount_blueprint.route('/logout')
+@login_required
+def logout():
+    logout_user()
+    return redirect(url_for('index'))
