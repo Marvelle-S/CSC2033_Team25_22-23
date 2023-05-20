@@ -11,7 +11,6 @@ userAccount_blueprint = Blueprint('userAccount', __name__, template_folder='temp
 
 
 @userAccount_blueprint.route('/profile')
-@login_required
 def profile():
     user_role = current_user.UserAccessLevel
     if user_role == 0:
@@ -28,14 +27,11 @@ def account():
 
 
 @userAccount_blueprint.route('/feed')
-@login_required
 def feed():
     return render_template('users/feed.html', name="PLACEHOLDER")
 
 
 @userAccount_blueprint.route('/student_homepage')
-@login_required
-@requires_roles(0)
 def student_homepage():
     return render_template('student/student_homepage.html')
 
@@ -101,14 +97,11 @@ def login():
 
 
 @userAccount_blueprint.route('/browsetopic')
-@login_required
-@requires_roles(0)
 def browsetopic():
     return render_template('student/browsetopic.html')
 
 
 @userAccount_blueprint.route('/logout')
-@login_required
 def logout():
     logout_user()
     return redirect(url_for('index'))

@@ -7,8 +7,6 @@ mentor_blueprint = Blueprint('mentor', __name__, template_folder='templates')
 
 
 @mentor_blueprint.route('/create')
-@login_required
-@requires_roles(1)
 def create():
     form = PostForm()
 
@@ -16,8 +14,6 @@ def create():
 
 
 @mentor_blueprint.route('/mentor_homepage')
-@login_required
-@requires_roles(1)
 def mentor_homepage():
     return render_template('mentor/mentor_homepage.html')
 
