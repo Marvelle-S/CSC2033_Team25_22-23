@@ -1,6 +1,7 @@
 from app import db, app
 from flask_login import UserMixin
 import bcrypt
+from datetime import datetime
 class Blogs(db.Model, UserMixin):
     __tablename__ = 'Blogs'
 
@@ -21,6 +22,7 @@ class User(db.Model, UserMixin):
 
     id = db.Column(db.Integer, primary_key=True)
 
+    # User role information
     UserAccessLevel = db.Column(db.Integer, nullable=False)
 
     # User Auth Information
@@ -33,6 +35,11 @@ class User(db.Model, UserMixin):
     UserReliability = db.Column(db.Float, nullable=False)
     UserRating = db.Column(db.Float, nullable=False)
 
+    # User event log information
+    registered_on = db.Column(db.DateTime, nullable=False)
+    current_login = db.Column(db.DateTime, nullable=True)
+    last_login = db.Column(db.DateTime, nullable=True)
+
     def __init__(self, UserAccessLevel, email, first_name, last_name, password, UserReliability, UserRating):
         self.UserAccessLevel = UserAccessLevel
         self.email = email
@@ -41,6 +48,9 @@ class User(db.Model, UserMixin):
         self.password = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt())
         self.UserReliability = UserReliability
         self.UserRating = UserRating
+        self.registered_on = datetime.now()
+        self.current_login = None
+        self.last_login = None
 
 helping_post = Blogs(
         Blog_ID=0,

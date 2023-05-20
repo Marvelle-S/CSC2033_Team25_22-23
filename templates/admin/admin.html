@@ -1,7 +1,7 @@
 {% extends "basePage.html" %}
 
 {% block content %}
-    <h1 class="title is-1">LifeED Admin Page</h1>
+    <h1 class="title is-1">Life ED Admin</h1>
 
     <div class="column is-10 is-offset-1">
         <h4 class="title is-4">Current Users</h4>
@@ -10,15 +10,26 @@
                 <div class="field">
                     <table class="table">
                         <tr>
-                            <th>Role</th>
+                            <th>User Access Level</th>
                             <th>ID</th>
-                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Name</th>
+                            <th>Registered</th>
+                            <th>Logged In</th>
+
                         </tr>
                         {% for u in current_users %}
                             <tr>
-                                <td>{{ u.role }}</td>
+                                <td>{{ u.UserAccessLevel }}</td>
                                 <td>{{ u.id }}</td>
-                                <td>{{ u.username }}</td>
+                                <td>{{ u.email }}</td>
+                                <td>{{ u.first_name + " " + u.last_name }}</td>
+                                <td>{{ u.registered_on.strftime('%d/%m/%Y %H:%M:%S') }}</td>
+                                {% if u.current_login %}
+                                    <td>{{ u.current_login.strftime('%d/%m/%Y %H:%M:%S') }}</td>
+                                {% else %}
+                                    <td>Not yet logged in</td>
+                                {% endif %}
                             </tr>
                         {% endfor %}
                     </table>

@@ -5,6 +5,7 @@ from models import User
 from database import db
 from flask_login import login_user, logout_user, login_required, current_user
 from app import requires_roles
+from datetime import datetime
 
 userAccount_blueprint = Blueprint('userAccount', __name__, template_folder='templates')
 
@@ -79,6 +80,12 @@ def login():
             return render_template('userAccount/login.html', form=form)
         else:
             login_user(user)
+            user.last_login = user.current_login
+            user.current_login = datetime.now()
+
+            db.session.add(user)
+            db.session.commit()
+
             user_role = current_user.UserAccessLevel
             if user_role == 0:
                 return redirect(url_for('userAccount.student_homepage'))

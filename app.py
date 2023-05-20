@@ -80,7 +80,6 @@ if __name__ == '__main__':
 
     from models import User
 
-
     @login_manager.user_loader
     def load_user(id):
         return User.query.get(int(id))
