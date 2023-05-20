@@ -20,6 +20,7 @@ class User(db.Model, UserMixin):
     __tablename__ = 'Users'
 
     id = db.Column(db.Integer, primary_key=True)
+
     UserAccessLevel = db.Column(db.Integer, nullable=False)
 
     # User Auth Information
