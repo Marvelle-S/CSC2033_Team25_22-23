@@ -1,6 +1,7 @@
 from app import db, app
 from flask_login import UserMixin
 import bcrypt
+from datetime import datetime
 class Blogs(db.Model, UserMixin):
     __tablename__ = 'Blogs'
 
@@ -20,24 +21,36 @@ class User(db.Model, UserMixin):
     __tablename__ = 'Users'
 
     id = db.Column(db.Integer, primary_key=True)
+
+    # User role information
     UserAccessLevel = db.Column(db.Integer, nullable=False)
 
     # User Auth Information
     email = db.Column(db.String(100), nullable=False)
-    username = db.Column(db.String(100), nullable=False, unique=True)
+    first_name = db.Column(db.String(100), nullable=False, unique=True)
+    last_name = db.Column(db.String(100), nullable=False, unique=True)
     password = db.Column(db.String(100), nullable=False)
 
     # User Rating Information
     UserReliability = db.Column(db.Float, nullable=False)
     UserRating = db.Column(db.Float, nullable=False)
 
-    def __init__(self, UserAccessLevel, email, username, password, UserReliability, UserRating):
+    # User event log information
+    registered_on = db.Column(db.DateTime, nullable=False)
+    current_login = db.Column(db.DateTime, nullable=True)
+    last_login = db.Column(db.DateTime, nullable=True)
+
+    def __init__(self, UserAccessLevel, email, first_name, last_name, password, UserReliability, UserRating):
         self.UserAccessLevel = UserAccessLevel
         self.email = email
-        self.username = username
-        self.password = password
+        self.first_name = first_name
+        self.last_name = last_name
+        self.password = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt())
         self.UserReliability = UserReliability
         self.UserRating = UserRating
+        self.registered_on = datetime.now()
+        self.current_login = None
+        self.last_login = None
 
 helping_post = Blogs(
         Blog_ID=0,
@@ -52,14 +65,15 @@ def init_db():
         db.create_all()
         adminAccount = User(
             UserAccessLevel=3,
+            first_name="Admin",
+            last_name=" ",
             email="test@email.com",
-            username="admin",
             password="admin123",
             UserReliability=0.0,
             UserRating=0.0
             )
 
-        adminAccount.password = bcrypt.hashpw(adminAccount.password.encode('utf-8'), bcrypt.gensalt())
+        #adminAccount.password = bcrypt.hashpw(adminAccount.password.encode('utf-8'), bcrypt.gensalt())
         db.session.add(adminAccount)
         db.session.add(helping_post)
         db.session.commit()

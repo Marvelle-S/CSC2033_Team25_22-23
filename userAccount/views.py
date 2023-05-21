@@ -1,11 +1,23 @@
-from flask import render_template, Blueprint, request, redirect, url_for
+import bcrypt
+from flask import render_template, Blueprint, request, redirect, url_for, flash
 from userAccount.forms import RegisterForm, LoginForm
+from models import User
+from database import db
+from flask_login import login_user, logout_user, login_required, current_user
+from app import requires_roles
+from datetime import datetime
 
 userAccount_blueprint = Blueprint('userAccount', __name__, template_folder='templates')
 
 
 @userAccount_blueprint.route('/profile')
 def profile():
+    user_role = current_user.UserAccessLevel
+    if user_role == 0:
+        return render_template('student/student_profile.html')
+    elif user_role == 1:
+        return render_template('mentor/mentor_profile.html')
+
     return render_template('users/profile.html', name="PLACEHOLDER")
 
 
@@ -19,13 +31,34 @@ def feed():
     return render_template('users/feed.html', name="PLACEHOLDER")
 
 
+@userAccount_blueprint.route('/student_homepage')
+def student_homepage():
+    return render_template('student/student_homepage.html')
+
+
+
 @userAccount_blueprint.route('/register', methods=['GET', 'POST'])
 def register():
     form = RegisterForm()
 
     if form.validate_on_submit():
-        print(request.form.get('username'))
-        print(request.form.get('password'))
+
+        user = User.query.filter_by(email=form.email.data).first()
+
+        if user:
+            flash('Email address already exists')
+            return render_template('users/register.html', form=form)
+
+        new_user = User(first_name=form.first_name.data,
+                        last_name=form.last_name.data,
+                        email=form.email.data,
+                        UserAccessLevel=form.role.data,
+                        password=form.password.data,
+                        UserReliability=0.0,
+                        UserRating=0.0)
+        db.session.add(new_user)
+        db.session.commit()
+
         return redirect(url_for('userAccount.login'))
 
     return render_template('users/register.html', form=form)
@@ -36,10 +69,39 @@ def login():
     form = LoginForm()
 
     if form.validate_on_submit():
-        return redirect(url_for('userAccount/feed'))
+        user = User.query.filter_by(email=form.email.data).first()
+
+        if not user or not bcrypt.checkpw(form.password.data.encode('utf-8'), user.password):
+            flash('Please check your login details and try again')
+            return render_template('userAccount/login.html', form=form)
+        else:
+            login_user(user)
+            user.last_login = user.current_login
+            user.current_login = datetime.now()
+
+            db.session.add(user)
+            db.session.commit()
+
+            user_role = current_user.UserAccessLevel
+            if user_role == 0:
+                return redirect(url_for('userAccount.student_homepage'))
+            if user_role == 1:
+                return redirect(url_for('mentor.mentor_homepage'))
+            if user_role == 3:
+                return redirect(url_for('admin.admin'))
+
+            else:
+                return redirect(url_for('index'))
 
     return render_template('users/login.html', form=form)
 
+
 @userAccount_blueprint.route('/browsetopic')
 def browsetopic():
-    return render_template('main/student/browsetopic.html', name="PLACEHOLDER")
+    return render_template('student/browsetopic.html')
+
+
+@userAccount_blueprint.route('/logout')
+def logout():
+    logout_user()
+    return redirect(url_for('index'))

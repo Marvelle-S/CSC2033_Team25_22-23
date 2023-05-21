@@ -7,6 +7,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Quality Education</title>
     <link rel="stylesheet" type= "text/css" href="{{ url_for('static',filename='css/customstyle.css') }}" />
+    <link href='https://fonts.googleapis.com/css?family=ABeeZee' rel='stylesheet'>
+    <link href="https://www.dafontfree.net/embed/YWJoYXlhLWxpYnJlLWV4dHJhYm9sZC1yZWd1bGFyJmRhdGEvMjQ1L2EvMTgwNDYwL0FiaGF5YUxpYnJlLUV4dHJhQm9sZC50dGY" rel="stylesheet" type="text/css"/>
+    <link href='https://fonts.googleapis.com/css?family=Archivo Black' rel='stylesheet'>
 </head>
 
 <body>
@@ -15,9 +18,18 @@
             margin-left: auto;
             margin-right: auto;
         }
+        .Abeezeefont{
+            font-family: 'ABeeZee';
+        }
+        .Abhayafont{
+            font-family: 'abhaya-libre-extrabold-regular'
+        }
+        .Archivofont{
+            font-family: 'Archivo Black'
+        }
     </style>
 
-    <section class="hero is-primary">
+    <section class="hero is-primary Abeezeefont">
 
         <div class="hero-head">
             <nav class="navbar">
@@ -44,13 +56,30 @@
                     </div>
                     <div id="navbarMenuHeroB" class="navbar-menu">
                         <div class="navbar-end">
+
                             <a href="{{ url_for('index') }}" class="navbar-item">Home Page</a>
-                            <a href="{{ url_for('userAccount.feed') }}" class="navbar-item">Feed [?]</a>
-                            <a href="{{ url_for('userAccount.profile') }}" class="navbar-item">Profile [!req account]</a>
-                            <a href="{{ url_for('userAccount.account') }}" class="navbar-item">Account [!req account]</a>
-                            <a href="{{ url_for('userAccount.register') }}" class="navbar-item">Register [!req no account]</a>
-                            <a href="{{ url_for('admin.admin') }}" class="navbar-item">Admin [!req admin]</a>
-                            <a class="navbar-item">Logout</a>
+                            <a href="{{ url_for('userAccount.register') }}" class="navbar-item">Register</a>
+                            <a href="{{ url_for('userAccount.login') }}" class="navbar-item">Login</a>
+
+
+
+
+                            <a href="{{ url_for('userAccount.feed') }}" class="navbar-item">Feed</a>
+                            <a href="{{ url_for('userAccount.browsetopic') }}" class="navbar-item">Browse topics</a>
+
+
+
+                            <a href="{{ url_for('mentor.create') }}" class="navbar-item">Create Post</a>
+
+
+
+                            <a href="{{ url_for('admin.admin') }}" class="navbar-item">Admin</a>
+
+
+
+                            <a href="{{ url_for('userAccount.profile') }}" class="navbar-item">Profile</a>
+                            <a href="{{ url_for('userAccount.logout') }}" class="navbar-item">Log out</a>
+
                         </div>
                     </div>
                 </div>
