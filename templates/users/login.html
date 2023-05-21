@@ -17,7 +17,7 @@
                     <div style="margin-top: 5rem !important" class="field">
                         {{ form.csrf_token() }}
                         <div class="control">
-                            {{ form.email(style="height: 50px;border-radius: 99px; text-align: center;", class="input", placeholder="Email") }}
+                            {{ form.email(style="height: 40px;border-radius: 99px; text-align: center;", class="input", placeholder="Email") }}
                             {% for error in form.email.errors %}
                                 {{ error }}
                             {% endfor %}
@@ -25,7 +25,7 @@
                     </div>
                     <div style="margin-top: 3rem !important" class="field">
                         <div class="control">
-                            {{ form.password(style="height: 50px; border-radius: 99px; text-align: center;", class="input", placeholder="Password") }}
+                            {{ form.password(style="height: 40px; border-radius: 99px; text-align: center;", class="input", placeholder="Password") }}
                         </div>
                     </div>
                     <div class="has-text-centered">
