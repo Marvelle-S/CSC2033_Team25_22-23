@@ -9,7 +9,7 @@ from functools import wraps
 file_path = os.path.abspath(os.getcwd())+"\\Test_Database.db"
 
 app = Flask(__name__, instance_path='C:/Users/c1022792/PycharmProjects/CSC2033_Team25_22-23/instance')
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:////C:/Users/c1022792/PycharmProjects/CSC2033_Team25_22-23/database.sqlite3'
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///../database.sqlite3'
 
 db.init_app(app)
 
