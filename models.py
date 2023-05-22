@@ -1,4 +1,5 @@
-from app import db, app
+from database import db
+from app import app
 from flask_login import UserMixin
 import bcrypt
 from datetime import datetime
@@ -58,6 +59,7 @@ helping_post = Blogs(
         Raw="This is a default post you shouldn't be able to see this",
         Raw_type=0
     )
+
 
 def init_db():
     with app.app_context():

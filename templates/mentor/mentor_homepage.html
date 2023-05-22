@@ -31,7 +31,9 @@
         </div>
     </div>
     <div class="container mt-6">
-        <button style="background-color:#010; height:50px;width:200px" class="button is-rounded is-primary mt-6">GET STARTED</button>
+        <a href="{{ url_for('mentor.create') }}" >
+        <button style="background-color:#010; height:50px;width:200px" class="button is-rounded is-primary mt-6">Create Post</button>
+        </a>
         <p class="has-text-centered">Have an account?</p>
         <p class="has-text-centered">Log in</p>
     </div>
