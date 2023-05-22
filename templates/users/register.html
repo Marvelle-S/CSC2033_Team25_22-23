@@ -1,10 +1,10 @@
 {% extends "basePage.html" %}
 
 {% block content %}
-<section class="hero">
+<section class="hero is-fullheight is-primary">
   <div class="column is-5 is-offset-4">
-      <h3 class="title is-3">Register</h3>
-      <div class="box">
+      <h3 class="title has-text-warning has-text-centered is-size-2 Archivofont mt-6">Sign Up</h3>
+      <div class="">
             {% with messages = get_flashed_messages() %}
                 {% if messages %}
                     <div class="notification is-danger">
@@ -13,42 +13,42 @@
                 {% endif %}
             {% endwith %}
           <form method="POST">
-            <div class="field">
+            <div style="margin-top: 5rem !important" class="field">
                   {{ form.csrf_token() }}
                   <div class="control">
-                      {{ form.email(class="input", placeholder="Email") }}
+                      {{ form.email(style="height: 40px;border-radius: 99px; text-align: center;", class="input", placeholder="Email") }}
                   </div>
               </div>
-              <div class="field">
+              <div style="margin-top: 3rem !important" class="field">
                   {{ form.csrf_token() }}
                   <div class="control">
-                      {{ form.first_name(class="input", placeholder="First Name") }}
+                      {{ form.first_name(style="height: 40px;border-radius: 99px; text-align: center;", class="input", placeholder="First Name") }}
                   </div>
               </div>
-              <div class="field">
+              <div style="margin-top: 3rem !important" class="field">
                   {{ form.csrf_token() }}
                   <div class="control">
-                      {{ form.last_name(class="input", placeholder="Last Name") }}
+                      {{ form.last_name(style="height: 40px;border-radius: 99px; text-align: center;", class="input", placeholder="Last Name") }}
                   </div>
               </div>
-              <div class="field">
+              <div style="margin-top: 3rem !important" class="field">
                   {{ form.csrf_token() }}
-                  <div class="control">
-                      {{ form.role }}
+                  <div class="control has-text-centered">
+                      {{ form.role(style="height: 30px; width: 350px; text-align: center;") }}
                   </div>
               </div>
-              <div class="field">
+              <div style="margin-top: 3rem !important" class="field">
                   <div class="control">
-                      {{ form.password(class="input", placeholder="Password") }}
+                      {{ form.password(style="height: 40px;border-radius: 99px; text-align: center;", class="input", placeholder="Password") }}
                   </div>
               </div>
-              <div class="field">
+              <div style="margin-top: 3rem !important" class="field">
                   <div class="control">
-                      {{ form.confirm_password(class="input", placeholder="Confirm password") }}
+                      {{ form.confirm_password(style="height: 40px;border-radius: 99px; text-align: center;", class="input", placeholder="Confirm password") }}
                   </div>
               </div>
-              <div>
-                  {{ form.submit(class="button is-info is-centered") }}
+              <div class="has-text-centered mb-6">
+                  {{ form.submit(style="background-color:#010; height:40px;width:200px", class="button is-rounded is-primary mt-6") }}
               </div>
           </form>
       </div>
