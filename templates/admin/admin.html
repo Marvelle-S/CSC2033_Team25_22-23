@@ -1,9 +1,9 @@
 {% extends "basePage.html" %}
 
 {% block content %}
-    <h1 class="title is-1">Life ED Admin</h1>
-
+    <section class="hero is-link">
     <div class="column is-10 is-offset-1">
+        <h1 class="title is-1 ml-6 has-text-warning Archivofont mt-4">Life ED Admin</h1>
         <h4 class="title is-4">Current Users</h4>
         <div class="box">
             {% if current_users %}
@@ -37,7 +37,7 @@
             {% endif %}
             <form method="POST" action="/view_all_users">
                 <div>
-                    <button class="button is-info is-centered">View All Users</button>
+                    <button class="button is-primary is-centered">View All Users</button>
                 </div>
             </form>
         </div>
@@ -61,10 +61,11 @@
             {% endif %}
             <form method="POST" action="/logs">
                 <div>
-                    <button class="button is-info is-centered">View Logs</button>
+                    <button class="button is-primary is-centered">View Logs</button>
                 </div>
             </form>
             </div>
         </div>
-
+    </div>
+    </section>
 {% endblock %}
