@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+{% extends "basePage.html" %}
+
+{% block content %}
+    <div class="column is-6 is-offset-3">
+        <h3 class="title is-3">Post Preview</h3>
+        <div class="box">
+            <h4 class="title is-4">{{ title }}</h4>
+            <p><strong>Topic:</strong> {{ topic }}</p>
+
+
+
+            {{ body | safe }}
+
+
+
+
+            <form method="POST" action="/submit">
+
+                <input type="hidden" name="title" value="{{ title }}">
+                <input type="hidden" name="topic" value="{{ topic }}">
+                <input type="hidden" name="body" value="{{ body }}">
+
+                <div>
+                    <input type="submit" value="Submit">
+                    <a href="{{ url_for('mentor.create', t=title, tt=topic, b=body) }}">Edit</a>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}

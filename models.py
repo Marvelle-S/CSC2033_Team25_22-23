@@ -2,20 +2,25 @@ from app import db, app
 from flask_login import UserMixin
 import bcrypt
 from datetime import datetime
+
+
 class Blogs(db.Model, UserMixin):
     __tablename__ = 'Blogs'
 
     Entry_ID = db.Column(db.Integer, primary_key=True)
-    Blog_ID = db.Column(db.Integer, nullable=False)
-    Blog_Sequence = db.Column(db.Integer, nullable=False)
+    title = db.Column(db.String(100), nullable=False)
+    topic = db.Column(db.String(100), nullable=False)
     Raw = db.Column(db.Text, nullable=False)
-    Raw_type = db.Column(db.Integer, nullable=False)
+    user_id = db.Column(db.Integer, db.ForeignKey('Users.id'), unique=True)
+    user = db.relationship('User', backref=db.backref('blog'))
 
-    def __init__(self, Blog_ID, Blog_Sequence, Raw, Raw_type):
-        self.Blog_ID = Blog_ID
-        self.Blog_Sequence = Blog_Sequence
+    def __init__(self, Raw, user_id, topic,title):
         self.Raw = Raw
-        self.Raw_type = Raw_type
+        self.user_id = user_id
+        self.topic = topic
+        self.title = title
+
+
 
 class User(db.Model, UserMixin):
     __tablename__ = 'Users'
@@ -52,12 +57,7 @@ class User(db.Model, UserMixin):
         self.current_login = None
         self.last_login = None
 
-helping_post = Blogs(
-        Blog_ID=0,
-        Blog_Sequence=0,
-        Raw="This is a default post you shouldn't be able to see this",
-        Raw_type=0
-    )
+
 
 def init_db():
     with app.app_context():
@@ -75,5 +75,4 @@ def init_db():
 
         #adminAccount.password = bcrypt.hashpw(adminAccount.password.encode('utf-8'), bcrypt.gensalt())
         db.session.add(adminAccount)
-        db.session.add(helping_post)
         db.session.commit()

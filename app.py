@@ -6,10 +6,9 @@ from database import db
 from flask_login import LoginManager, current_user
 from functools import wraps
 
-file_path = os.path.abspath(os.getcwd())+"\\Test_Database.db"
 
 app = Flask(__name__)
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:////Users/jennifergrace/PycharmProjects/CSC2033_Team25_22-23_1/database.sqlite3'
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///../database.sqlite3'
 
 db.init_app(app)
 
