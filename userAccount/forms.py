@@ -11,6 +11,8 @@ def validate_data(self, data_field):
 
 
 class RegisterForm(FlaskForm):
+
+
     email = StringField(validators=[DataRequired(), Email()])
     first_name = StringField(validators=[DataRequired()])
     last_name = StringField(validators=[DataRequired()])
