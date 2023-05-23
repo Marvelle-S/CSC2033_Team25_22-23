@@ -6,20 +6,23 @@ from wtforms.validators import DataRequired, Email, ValidationError, Length, Equ
 
 
 def validate_data(self, data_field):
-    p = re.compile("r'(?=*\d)(?=.*[A-Z])")
+
+    p = re.compile(r'(?=.*\d)(?=.*[A-Z])')
     if not p.match(data_field.data):
-        raise ValidationError("Must contain 1 digit and 1 uppercase letter")
+        raise ValidationError("Must contain at least 1 digit and 1 uppercase letter")
 
 
 
 
 
 class RegisterForm(FlaskForm):
+
+
     email = StringField(validators=[DataRequired(), Email()])
     first_name = StringField(validators=[DataRequired()])
     last_name = StringField(validators=[DataRequired()])
     role = SelectField('Dropdown', choices=[(0, 'Student'), (1, 'Mentor')])
-    password = PasswordField(validators=[DataRequired(), Length(min=8, max=15)])
+    password = PasswordField(validators=[DataRequired(), Length(min=8, max=15), validate_data])
     confirm_password = PasswordField(validators=[EqualTo('password', message='Both password fields must be equal')])
     submit = SubmitField()
 

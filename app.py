@@ -7,8 +7,13 @@ from flask_login import LoginManager, current_user
 from functools import wraps
 
 
+
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///../database.sqlite3'
+
+# app = Flask(__name__, instance_path='/Users/jennifergrace/PycharmProjects/CSC2033_Team25_22-23/instance')
+# app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:////Users/jennifergrace/PycharmProjects/CSC2033_Team25_22-23/database.sqlite3'
+
 
 db.init_app(app)
 

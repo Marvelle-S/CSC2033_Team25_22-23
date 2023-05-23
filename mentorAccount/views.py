@@ -9,6 +9,8 @@ mentor_blueprint = Blueprint('mentor', __name__, template_folder='templates')
 
 
 @mentor_blueprint.route('/create', methods=["POST", "GET"])
+@login_required
+@requires_roles(1)
 def create():
     # t = request.args.get('t')
     # tt = request.args.get('tt')
@@ -34,6 +36,8 @@ def create():
 
 
 @mentor_blueprint.route('/create_redirect')
+@login_required
+@requires_roles(1)
 def create_redirect():
     t = request.args.get('t')
     tt = request.args.get('tt')
@@ -59,6 +63,8 @@ def create_redirect():
 
 
 @mentor_blueprint.route('/mentor_homepage')
+@login_required
+@requires_roles(1)
 def mentor_homepage():
     return render_template('mentor/mentor_homepage.html')
 

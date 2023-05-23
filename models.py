@@ -1,4 +1,5 @@
-from app import db, app
+from database import db
+from app import app
 from flask_login import UserMixin
 import bcrypt
 from datetime import datetime
@@ -59,6 +60,7 @@ class User(db.Model, UserMixin):
 
 
 
+
 def init_db():
     with app.app_context():
         db.drop_all()
@@ -67,8 +69,8 @@ def init_db():
             UserAccessLevel=3,
             first_name="Admin",
             last_name=" ",
-            email="test@email.com",
-            password="admin123",
+            email="admin@email.com",
+            password="Admin123",
             UserReliability=0.0,
             UserRating=0.0
             )
