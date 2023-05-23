@@ -77,7 +77,7 @@ def login():
 
         if not user or not bcrypt.checkpw(form.password.data.encode('utf-8'), user.password):
             flash('Please check your login details and try again')
-            return render_template('userAccount/login.html', form=form)
+            return render_template('users/login.html', form=form)
         else:
             login_user(user)
             user.last_login = user.current_login

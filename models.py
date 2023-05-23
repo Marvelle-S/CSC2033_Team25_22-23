@@ -69,8 +69,8 @@ def init_db():
             UserAccessLevel=3,
             first_name="Admin",
             last_name=" ",
-            email="test@email.com",
-            password="admin123",
+            email="admin@email.com",
+            password="Admin123",
             UserReliability=0.0,
             UserRating=0.0
             )
