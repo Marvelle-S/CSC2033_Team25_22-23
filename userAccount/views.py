@@ -1,5 +1,5 @@
 import bcrypt
-from flask import render_template, Blueprint, request, redirect, url_for, flash
+from flask import render_template, Blueprint, request, redirect, url_for, flash, session, Markup
 from userAccount.forms import RegisterForm, LoginForm
 from models import User
 from database import db
@@ -77,8 +77,18 @@ def login():
     if form.validate_on_submit():
         user = User.query.filter_by(email=form.email.data).first()
 
+        if not session.get('authentication_attempts'):
+            session['authentication_attempts'] = 0
+
         if not user or not bcrypt.checkpw(form.password.data.encode('utf-8'), user.password):
-            flash('Please check your login details and try again')
+            session['authentication_attempts'] += 1
+
+            if session.get('authentication_attempts') >= 3:
+                flash(Markup('Number of incorrect login attempts exceeded. Please click <a href="/reset">here</a> to reset. '))
+
+                return render_template('users/login.html')
+
+            flash('Please check your login details and try again, {} login attempts remaining'.format(3 - session.get('authentication_attempts')))
             return render_template('users/login.html', form=form)
         else:
             login_user(user)
@@ -114,3 +124,8 @@ def browsetopic():
 def logout():
     logout_user()
     return redirect(url_for('index'))
+
+@userAccount_blueprint.route('/reset')
+def reset():
+    session['authentication_attempts'] = 0
+    return redirect(url_for('userAccount.login'))

@@ -13,6 +13,7 @@
                     </div>
                 {% endif %}
             {% endwith %}
+            {% if form %}
                 <form method="POST">
                     <div style="margin-top: 5rem !important" class="field">
                         {{ form.csrf_token() }}
@@ -32,6 +33,7 @@
                         {{ form.submit(style="background-color:#010; height:40px;width:200px", class="button is-rounded is-primary mt-6") }}
                     </div>
                 </form>
+            {% endif %}
         </div>
     </div>
 </section>
