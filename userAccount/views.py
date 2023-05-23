@@ -44,6 +44,8 @@ def student_homepage():
 @userAccount_blueprint.route('/register', methods=['GET', 'POST'])
 def register():
     form = RegisterForm()
+    print(request.form.get('email'))
+    print(request.form.get('password'))
 
     if form.validate_on_submit():
 

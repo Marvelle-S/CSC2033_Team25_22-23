@@ -1,7 +1,8 @@
-from flask import render_template, Blueprint
+from flask import render_template, Blueprint, flash, request, redirect, url_for
 from flask_login import login_required
 from app import requires_roles
 from models import User
+from database import db
 
 admin_blueprint = Blueprint('admin', __name__, template_folder='templates')
 
@@ -25,3 +26,18 @@ def view_all_users():
 @requires_roles(3)
 def logs():
     return render_template('admin/admin.html')
+
+
+@admin_blueprint.route('/delete_user', methods=['POST'])
+@login_required
+@requires_roles(3)
+def delete_user():
+    user_id = request.form.get('user_id')
+    user = User.query.get(user_id)
+    if user:
+        db.session.delete(user)
+        db.session.commit()
+        flash('User deleted successfully.', 'success')
+    else:
+        flash('User not found.', 'danger')
+    return redirect(url_for('admin.admin'))
