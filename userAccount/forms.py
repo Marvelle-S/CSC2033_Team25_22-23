@@ -4,11 +4,15 @@ from flask_wtf import FlaskForm
 from wtforms import StringField, SubmitField, PasswordField, SelectField
 from wtforms.validators import DataRequired, Email, ValidationError, Length, EqualTo
 
+
 def validate_data(self, data_field):
 
     p = re.compile(r'(?=.*\d)(?=.*[A-Z])')
     if not p.match(data_field.data):
         raise ValidationError("Must contain at least 1 digit and 1 uppercase letter")
+
+
+
 
 
 class RegisterForm(FlaskForm):

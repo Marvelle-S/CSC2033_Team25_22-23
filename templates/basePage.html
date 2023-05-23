@@ -67,6 +67,8 @@
                             <a href="{{ url_for('userAccount.browsetopic') }}" class="navbar-item">Browse topics</a>
                             {% endif %}
 
+
+
                             {% if current_user.is_authenticated and current_user.UserAccessLevel == 1 %}
                             <a href="{{ url_for('mentor.create') }}" class="navbar-item">Create Post</a>
                             {% endif %}
