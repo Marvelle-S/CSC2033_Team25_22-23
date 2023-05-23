@@ -1,5 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
 {% extends "basePage.html" %}
 
 {% block content %}
@@ -16,15 +14,16 @@
 
 
 
-            <form method="POST" action="/submit">
+            <form method="POST">
 
                 <input type="hidden" name="title" value="{{ title }}">
                 <input type="hidden" name="topic" value="{{ topic }}">
                 <input type="hidden" name="body" value="{{ body }}">
 
                 <div>
-                    <input type="submit" value="Submit">
-                    <a href="{{ url_for('mentor.create', t=title, tt=topic, b=body) }}">Edit</a>
+                    {{ form.csrf_token() }}
+                    {{ form.submit(class="button is-info") }}
+                    <a href="{{ url_for('mentor.create_redirect', t=title, tt=topic, b=body) }}">Edit</a>
                 </div>
             </form>
         </div>

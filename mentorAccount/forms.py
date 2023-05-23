@@ -4,12 +4,17 @@ from wtforms.validators import DataRequired
 
 
 class PreviewForm(FlaskForm):
-    edit = SubmitField()
     submit = SubmitField()
 
 
 class PostForm(FlaskForm):
     title = StringField(validators=[DataRequired()])
-    topic = SelectField('Dropdown', choices=[(0, 'MATH'), (1, 'Literally Pointless')])
+    topic = SelectField('Dropdown', choices=[("Math", 'MATH'), ("Pointless", 'Literally Pointless')])
+    body = TextAreaField(validators=[DataRequired()])
+    submit = SubmitField()
+
+class PostFormRedirect(FlaskForm):
+    title = StringField(validators=[DataRequired()])
+    topic = SelectField('Dropdown', choices=[("Math", 'MATH'), ("Pointless", 'Literally Pointless')])
     body = TextAreaField(validators=[DataRequired()])
     submit = SubmitField()
