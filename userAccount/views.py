@@ -24,7 +24,8 @@ def profile():
 
 @userAccount_blueprint.route('/account')
 def account():
-    return render_template('users/account.html', name="PLACEHOLDER")
+    #return render_template('users/account.html', name="PLACEHOLDER")
+    return render_template('student/student_profile.html')
 
 
 @userAccount_blueprint.route('/feed')

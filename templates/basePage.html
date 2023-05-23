@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html style="background-color:#b2c2bc;">
 
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Quality Education</title>
+    <!-- importing custom css script-->
     <link rel="stylesheet" type= "text/css" href="{{ url_for('static',filename='css/customstyle.css') }}" />
     <link href='https://fonts.googleapis.com/css?family=ABeeZee' rel='stylesheet'>
     <link href="https://www.dafontfree.net/embed/YWJoYXlhLWxpYnJlLWV4dHJhYm9sZC1yZWd1bGFyJmRhdGEvMjQ1L2EvMTgwNDYwL0FiaGF5YUxpYnJlLUV4dHJhQm9sZC50dGY" rel="stylesheet" type="text/css"/>
@@ -13,6 +14,8 @@
 </head>
 
 <body>
+<!-- CSS custom styling script for fonts and table management across all the pages
+Primary = Staple Dark Green, Link = Staple Lime, Warning = Maple orange -->
     <style>
         .table {
             margin-left: auto;
@@ -24,6 +27,7 @@
         .Abhayafont{
             font-family: 'abhaya-libre-extrabold-regular'
         }
+
         .Archivofont{
             font-family: 'Archivo Black'
         }
@@ -54,6 +58,7 @@
                       </span>
 
                     </div>
+                    <!-- Hotbar options -->
                     <div id="navbarMenuHeroB" class="navbar-menu">
                         <div class="navbar-end">
                             {% if current_user.is_anonymous %}
@@ -89,6 +94,7 @@
 
     {% block content %}
     {% endblock %}
+
 </body>
 
 </html>
