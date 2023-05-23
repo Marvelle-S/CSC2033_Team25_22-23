@@ -78,7 +78,7 @@ def preview_post():
     if form.validate_on_submit():
         print("Submitted")
         print(f"Topic: {topic}, Body: {body}, Title {title}")
-        new_post = Blogs(body, 1, topic, title)  # TODO Include session in order to retrieve users id
+        new_post = Blogs(body, current_user.id, topic, title)  # TODO Include session in order to retrieve users id
         db.session.add(new_post)
         db.session.commit()
         return redirect(url_for("mentor.mentor_homepage"))
