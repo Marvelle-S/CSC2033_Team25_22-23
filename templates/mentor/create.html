@@ -5,22 +5,29 @@
     <div class="column is-6 is-offset-3">
         <h3 class="title is-3">Create Post</h3>
         <div class="box">
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="notification is-danger">
+                        {{ messages[0] }}</a>.
+                    </div>
+                {% endif %}
+            {% endwith %}
             <form method="POST">
                 <div class="field">
                     {{ form.csrf_token() }}
                     <div class="control">
                         {{ form.title(class="input", placeholder="Title") }}
-                        {% for error in form.title.errors %}
-                            {{ error }}
-                        {% endfor %}
                     </div>
+                </div>
+                <div class="field">
+                  {{ form.csrf_token() }}
+                  <div class="control">
+                      {{ form.topic }}
+                  </div>
                 </div>
                 <div class="field">
                     <div class="control">
                         {{ form.body(class="textarea", placeholder="Body") }}
-                        {% for error in form.body.errors %}
-                            {{ error }}
-                        {% endfor %}
                     </div>
                 </div>
                 <div>
