@@ -12,7 +12,7 @@ class Blogs(db.Model, UserMixin):
     title = db.Column(db.String(100), nullable=False)
     topic = db.Column(db.String(100), nullable=False)
     Raw = db.Column(db.Text, nullable=False)
-    user_id = db.Column(db.Integer, db.ForeignKey('Users.id'), unique=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('Users.id'))
     user = db.relationship('User', backref=db.backref('blog'))
 
     def __init__(self, Raw, user_id, topic,title):

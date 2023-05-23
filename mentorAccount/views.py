@@ -35,7 +35,7 @@ def create():
     return render_template('mentor/create.html', form=form)
 
 
-@mentor_blueprint.route('/create_redirect')
+@mentor_blueprint.route('/create_redirect', methods=['GET', 'POST'])
 @login_required
 @requires_roles(1)
 def create_redirect():
@@ -78,7 +78,7 @@ def preview_post():
     if form.validate_on_submit():
         print("Submitted")
         print(f"Topic: {topic}, Body: {body}, Title {title}")
-        new_post = Blogs(body, current_user.id, topic, title)  # TODO Include session in order to retrieve users id
+        new_post = Blogs(body, current_user.id, topic, title)
         db.session.add(new_post)
         db.session.commit()
         return redirect(url_for("mentor.mentor_homepage"))
