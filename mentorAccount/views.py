@@ -4,6 +4,7 @@ from flask_login import login_user, logout_user, login_required, current_user
 from app import requires_roles
 from app import db
 from models import Blogs
+from database_functions import create_new_blog
 
 mentor_blueprint = Blueprint('mentor', __name__, template_folder='templates')
 
@@ -78,9 +79,7 @@ def preview_post():
     if form.validate_on_submit():
         print("Submitted")
         print(f"Topic: {topic}, Body: {body}, Title {title}")
-        new_post = Blogs(body, current_user.id, topic, title)
-        db.session.add(new_post)
-        db.session.commit()
+        create_new_blog(body, current_user.id, topic, title)
         return redirect(url_for("mentor.mentor_homepage"))
     if form.errors:
         form.errors.clear()

@@ -14,12 +14,15 @@ class Blogs(db.Model, UserMixin):
     Raw = db.Column(db.Text, nullable=False)
     user_id = db.Column(db.Integer, db.ForeignKey('Users.id'))
     user = db.relationship('User', backref=db.backref('blog'))
-
-    def __init__(self, Raw, user_id, topic,title):
+    rating = db.Column(db.Float, nullable=False)
+    reviews = db.Column(db.Integer, nullable=False)
+    def __init__(self, Raw, user_id, topic,title,raiting,reviews):
         self.Raw = Raw
         self.user_id = user_id
         self.topic = topic
         self.title = title
+        self.rating = raiting
+        self.reviews = reviews
 
 
 
