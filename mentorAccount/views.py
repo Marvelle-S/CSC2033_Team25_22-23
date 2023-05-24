@@ -91,6 +91,8 @@ def preview_post():
     return render_template('mentor/preview.html', title=title, topic=topic, body=body, form=form)
 
 @mentor_blueprint.route('/<int:entry_id>/delete')
+@login_required
+@requires_roles(3)
 def delete(entry_id):
     Blogs.query.filter_by(Entry_ID=entry_id).delete()
     db.session.commit()
