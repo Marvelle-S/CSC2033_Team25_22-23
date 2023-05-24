@@ -7,38 +7,34 @@ from flask_login import LoginManager, current_user
 from functools import wraps
 import logging
 
-
+# Creating a custom filter for logging
 class SecurityFilter(logging.Filter):
     def filter(self, record):
         return 'SECURITY' in record.getMessage()
 
-
+# Configuring and adding file logging to the logger
 logger = logging.getLogger()
 logger.setLevel(logging.DEBUG)
 file_handler = logging.FileHandler('LifeED.log', 'a')
 file_handler.setLevel(logging.WARNING)
-
 file_handler.addFilter(SecurityFilter())
 formatter = logging.Formatter('%(asctime)s : %(message)s', '%m/%d/%Y %I:%M:%S %p')
 file_handler.setFormatter(formatter)
 logger.addHandler(file_handler)
 
 
-
-
-
+# Initialising Flask app and configuring the database in the URI
 #app = Flask(__name__)
 #app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///../database.sqlite3'
-
 app = Flask(__name__, instance_path='/Users/jennifergrace/PycharmProjects/CSC2033_Team25_22-23/instance')
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:////Users/jennifergrace/PycharmProjects/CSC2033_Team25_22-23/database.sqlite3'
-
-
-db.init_app(app)
-
 app.config['SECRET_KEY'] = secrets.token_hex(16)
 
+# Initialising the database
+db.init_app(app)
 
+
+# Decorator function for RBAC
 def requires_roles(*roles):
     def wrapper(f):
         @wraps(f)
@@ -51,37 +47,37 @@ def requires_roles(*roles):
         return wrapped
     return wrapper
 
-# Base Page View
+# Defining a route for home page
 @app.route('/')
 def index():
     return render_template('main/index.html')
 
 
-# preventing unauthorized access
+# Handling unauthorized access error
 @app.errorhandler(403)
 def forbidden(error):
     return render_template('error_pages/403.html'), 403
 
 
-# preventing forbidden access
+# Handling forbidden access error
 @app.errorhandler(403)
 def forbidden(error):
     return render_template('error_pages/403.html'), 403
 
 
-# the requested resource not found
+# Handling requested resource not found error
 @app.errorhandler(404)
 def not_found(error):
     return render_template('error_pages/404.html'), 404
 
 
-# an unexpected condition was encountered
+# Handling unexpected condition encounter error
 @app.errorhandler(500)
 def internal_error(error):
     return render_template('error_pages/500.html'), 500
 
 
-# requested service unavailable
+# Handling unavailable requested service error
 @app.errorhandler(503)
 def service_unavailable(error):
     return render_template('error_pages/503.html'), 503
@@ -89,6 +85,7 @@ def service_unavailable(error):
 
 
 if __name__ == '__main__':
+    # Registering blueprints for different parts of the application
     from admin.views import admin_blueprint
     from userAccount.views import userAccount_blueprint
     from mentorAccount.views import mentor_blueprint

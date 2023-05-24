@@ -4,16 +4,21 @@ from flask_login import UserMixin
 import bcrypt
 from datetime import datetime
 
-
+# Model for representing blog entries
 class Blogs(db.Model, UserMixin):
     __tablename__ = 'Blogs'
 
+    # Blog entry fields
     Entry_ID = db.Column(db.Integer, primary_key=True)
     title = db.Column(db.String(100), nullable=False)
     topic = db.Column(db.String(100), nullable=False)
     Raw = db.Column(db.Text, nullable=False)
+
+    # Relationship with user model
     user_id = db.Column(db.Integer, db.ForeignKey('Users.id'))
     user = db.relationship('User', backref=db.backref('blog'))
+
+    # Rating and review fields
     rating = db.Column(db.Float, nullable=False)
     reviews = db.Column(db.Integer, nullable=False)
     def __init__(self, Raw, user_id, topic,title,raiting,reviews):
@@ -25,7 +30,7 @@ class Blogs(db.Model, UserMixin):
         self.reviews = reviews
 
 
-
+# Model for representing user entries
 class User(db.Model, UserMixin):
     __tablename__ = 'Users'
 
@@ -34,7 +39,7 @@ class User(db.Model, UserMixin):
     # User role information
     UserAccessLevel = db.Column(db.Integer, nullable=False)
 
-    # User Auth Information
+    # User authentication information
     email = db.Column(db.String(100), nullable=False)
     first_name = db.Column(db.String(100), nullable=False, unique=True)
     last_name = db.Column(db.String(100), nullable=False, unique=True)
@@ -63,11 +68,13 @@ class User(db.Model, UserMixin):
 
 
 
-
+# Initialise the database
 def init_db():
     with app.app_context():
         db.drop_all()
         db.create_all()
+
+        # Create an admin account
         adminAccount = User(
             UserAccessLevel=3,
             first_name="Admin",
