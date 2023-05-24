@@ -5,6 +5,7 @@ from app import requires_roles
 from app import db
 from models import Blogs
 from database_functions import create_new_blog
+import userAccount
 
 mentor_blueprint = Blueprint('mentor', __name__, template_folder='templates')
 
@@ -88,3 +89,10 @@ def preview_post():
                 print(f"Error in field '{field}': {error}")
     print("Not submitted")
     return render_template('mentor/preview.html', title=title, topic=topic, body=body, form=form)
+
+@mentor_blueprint.route('/<int:entry_id>/delete')
+def delete(entry_id):
+    Blogs.query.filter_by(Entry_ID=entry_id).delete()
+    db.session.commit()
+
+    return redirect(url_for('userAccount.feed'))

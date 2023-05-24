@@ -1,13 +1,13 @@
 import logging
-
 import bcrypt
 from flask import render_template, Blueprint, request, redirect, url_for, flash, session, Markup
 from userAccount.forms import RegisterForm, LoginForm
-from models import User
+from models import User, Blogs
 from database import db
 from flask_login import login_user, logout_user, login_required, current_user
 from app import requires_roles
 from datetime import datetime
+from sqlalchemy import desc
 
 userAccount_blueprint = Blueprint('userAccount', __name__, template_folder='templates')
 
@@ -34,7 +34,8 @@ def account():
 @userAccount_blueprint.route('/feed')
 @login_required
 def feed():
-    return render_template('users/feed.html', name="PLACEHOLDER")
+    posts = Blogs.query.order_by(desc('Entry_ID')).all()
+    return render_template('users/feed.html', posts=posts)
 
 
 @userAccount_blueprint.route('/student_homepage')
