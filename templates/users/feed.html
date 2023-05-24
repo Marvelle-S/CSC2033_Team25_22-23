@@ -5,7 +5,7 @@
     <div class="column is-6 is-offset-3">
         <h1 class="title is-1">Feed</h1>
         <div class="box">
-            {% for post in posts %}
+            {% for post, first_name, last_name in posts %}
                 <article class="media">
                     <div class="media-content">
                         <div class="content">
@@ -15,13 +15,14 @@
                                 <br>
                                 {{ post.Raw }}
                                 <br>
-                            <div entry_id="navbarMenuHeroA" class="navbar-menu">
-                                <div class="navbar-start">
-                                    {% if current_user.UserAccessLevel == 3 %}
-                                    <a class="navbar-item" href="{{ url_for('mentor.delete', entry_id=post.Entry_ID) }}">Delete</a>
-                                    {% endif %}
+                                <div entry_id="navbarMenuHeroA" class="navbar-menu">
+                                    <div class="navbar-start">
+                                        <p>Created by: {{ first_name }} {{ last_name }}</p>
+                                        {% if current_user.UserAccessLevel == 3 %}
+                                        <a class="navbar-item" href="{{ url_for('mentor.delete', entry_id=post.Entry_ID) }}">Delete</a>
+                                        {% endif %}
+                                    </div>
                                 </div>
-                            </div>
                             </p>
                         </div>
                     </div>
@@ -31,3 +32,4 @@
     </div>
 
 {% endblock %}
+
