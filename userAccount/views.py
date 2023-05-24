@@ -34,10 +34,15 @@ def account():
 @userAccount_blueprint.route('/feed')
 @login_required
 def feed():
-    #posts = Blogs.query.order_by(desc('Entry_ID')).all()
-    #return render_template('users/feed.html', posts=posts)
     posts = db.session.query(Blogs, User.first_name, User.last_name).join(User).order_by(desc(Blogs.Entry_ID)).all()
     return render_template('users/feed.html', posts=posts)
+
+@userAccount_blueprint.route('/feed/<topic>')
+@login_required
+def feed_by_topic(topic):
+    posts = db.session.query(Blogs, User.first_name, User.last_name).join(User).filter(Blogs.topic == topic).order_by(desc(Blogs.Entry_ID)).all()
+    return render_template('users/feed.html', posts=posts)
+
 
 
 @userAccount_blueprint.route('/student_homepage')
