@@ -25,7 +25,10 @@ def view_all_users():
 @login_required
 @requires_roles(3)
 def logs():
-    return render_template('admin/admin.html')
+    with open("LifeED.log", "r") as f:
+        content = f.read().splitlines()[-10:]
+
+    return render_template('admin/admin.html', logs=content)
 
 
 @admin_blueprint.route('/delete_user', methods=['POST'])

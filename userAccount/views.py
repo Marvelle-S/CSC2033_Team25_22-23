@@ -1,3 +1,5 @@
+import logging
+
 import bcrypt
 from flask import render_template, Blueprint, request, redirect, url_for, flash, session, Markup
 from userAccount.forms import RegisterForm, LoginForm
@@ -66,6 +68,10 @@ def register():
         db.session.add(new_user)
         db.session.commit()
 
+        logging.warning('SECURITY - User registration [%s, %s]',
+                        form.email.data,
+                        request.remote_addr
+                        )
         return redirect(url_for('userAccount.login'))
 
     return render_template('users/register.html', form=form)
@@ -93,6 +99,10 @@ def login():
             return render_template('users/login.html', form=form)
         else:
             login_user(user)
+            logging.warning('SECURITY - Log in [%s, %s, %s]',
+                            current_user.id,
+                            current_user.email,
+                            request.remote_addr)
             user.last_login = user.current_login
             user.current_login = datetime.now()
 
