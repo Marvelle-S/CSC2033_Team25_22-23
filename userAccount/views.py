@@ -15,6 +15,7 @@ userAccount_blueprint = Blueprint('userAccount', __name__, template_folder='temp
 @userAccount_blueprint.route('/profile')
 @login_required
 def profile():
+    # Redirect user to profile page depending on their role
     user_role = current_user.UserAccessLevel
     if user_role == 0:
         return render_template('student/student_profile.html')
@@ -43,7 +44,6 @@ def student_homepage():
     return render_template('student/student_homepage.html')
 
 
-
 @userAccount_blueprint.route('/register', methods=['GET', 'POST'])
 def register():
     form = RegisterForm()
@@ -52,12 +52,14 @@ def register():
 
     if form.validate_on_submit():
 
+        # Check if user with email already exists
         user = User.query.filter_by(email=form.email.data).first()
 
         if user:
             flash('Email address already exists')
             return render_template('users/register.html', form=form)
 
+        # Create a new user with form data
         new_user = User(first_name=form.first_name.data,
                         last_name=form.last_name.data,
                         email=form.email.data,
@@ -65,13 +67,17 @@ def register():
                         password=form.password.data,
                         UserReliability=0.0,
                         UserRating=0.0)
+
+        # Add the new user to the database
         db.session.add(new_user)
         db.session.commit()
 
+        # Log the user registration event
         logging.warning('SECURITY - User registration [%s, %s]',
                         form.email.data,
                         request.remote_addr
                         )
+
         return redirect(url_for('userAccount.login'))
 
     return render_template('users/register.html', form=form)
@@ -82,11 +88,14 @@ def login():
     form = LoginForm()
 
     if form.validate_on_submit():
+        # Query the user with the provided email from the database
         user = User.query.filter_by(email=form.email.data).first()
 
+        # Check if the user exists or if the password is incorrect
         if not session.get('authentication_attempts'):
             session['authentication_attempts'] = 0
 
+        # Add to authentication attempts if login details are incorrect
         if not user or not bcrypt.checkpw(form.password.data.encode('utf-8'), user.password):
             session['authentication_attempts'] += 1
 
@@ -109,6 +118,7 @@ def login():
             db.session.add(user)
             db.session.commit()
 
+            # Redirect the user based on their access level
             user_role = current_user.UserAccessLevel
             if user_role == 0:
                 return redirect(url_for('userAccount.student_homepage'))
@@ -135,6 +145,7 @@ def browsetopic():
 def logout():
     logout_user()
     return redirect(url_for('index'))
+
 
 @userAccount_blueprint.route('/reset')
 def reset():
