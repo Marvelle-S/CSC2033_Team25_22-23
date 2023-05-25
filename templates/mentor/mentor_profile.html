@@ -45,7 +45,7 @@
                 </div>
             </div>
             <div class="column mt-6">
-                <p style="white-space: nowrap;" class="title has-text-primary">[User's name]</p>
+                <p style="white-space: nowrap;" class="title has-text-primary">{{ current_user.first_name}} {{ current_user.last_name }}</p>
                 <p class="subtitle has-text-primary">Mentor</p>
             </div>
         </div>
@@ -56,16 +56,16 @@
     <div class="container mt-4">
         <div class="tile-grid">
             <div class="custom-tile notification has-text-black"><strong>Topic:</strong>
-                <a href="#">Post 1</a>
+                <a href="{{ url_for('userAccount.feed') }}">{{ current_user.title[0]}}</a>
             </div>
             <div class="custom-tile notification has-text-black"><strong>Topic:</strong>
-                <a href="#">Post 2</a>
+                <a href="{{ url_for('userAccount.feed') }}">{{ current_user.title[1]}}</a>
             </div>
             <div class="custom-tile notification has-text-black"><strong>Topic:</strong>
-                <a href="#">Post 3</a>
+                <a href="{{ url_for('userAccount.feed') }}">{{ current_user.title[2]}}</a>
             </div>
             <div class="custom-tile notification has-text-black"><strong>Topic:</strong>
-                <a href="#">Post 4</a>
+                <a href="{{ url_for('userAccount.feed') }}">{{ current_user.title[3]}}</a>
             </div>
         </div>
     </div>
