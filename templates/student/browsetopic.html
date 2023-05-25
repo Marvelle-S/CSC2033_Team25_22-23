@@ -1,5 +1,6 @@
 {% extends "basePage.html" %}
 
+
 {% block content %}
     <style>
         form.search-bar input[type=text] {
@@ -22,9 +23,15 @@
             cursor: pointer;
             background: none;
         }
+        .topicTiles {
+            border-radius: 30px;
+            height: 300px; /* Adjust the height as per your requirements */
+            width: 300px;
+            border-color: #00b89c;
+        }
     </style>
 
-    <section class="hero">
+<section class="hero">
     <div style="height: 80px;">
         <link rel="stylesheet"
               href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
@@ -35,83 +42,83 @@
         </form>
     </div>
 
-    <div class="search-by-keyword Abeezeefont is-bold is-size-2" style="position:relative;left:50px; top:10px; height: 40px">
-        <p>Search by keywords:</p>
+    <div class="search-by-keyword Abeezeefont is-bold is-size-2 has-text-centered mt-3 mb-4" style="position:relative; top:10px; height: 40px">
+        <p>Areas of Training</p>
     </div>
-            <div class="container mt-6 mb-6">
-                <div class="tile is-ancestor has-text-centered">
-                    <div class="tile is-parent">
-                        <div class="tile is-child custom-tile notification">
-                            <div>
-                                <h2> Cooking </h2>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="tile is-parent">
-                        <div class="tile is-child custom-tile notification">
-                            <div>
-                                <h2> Basic first aid </h2>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="tile is-parent">
-                        <div class="tile is-child custom-tile notification">
-                            <div>
-                                <h2> How to do taxes </h2>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="tile is-ancestor has-text-centered">
-                    <div class="tile is-parent">
-                        <div class="tile is-child custom-tile notification">
-                            <div>
-                                <h2> Home repair and maintenance </h2>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="tile is-parent">
-                        <div class="tile is-child custom-tile notification">
-                            <div>
-                                <h2> Communication </h2>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="tile is-parent">
-                        <div class="tile is-child custom-tile notification">
-                            <div>
-                                <h2> New language </h2>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="tile is-ancestor has-text-centered">
-                    <div class="tile is-parent">
-                        <div class="tile is-child custom-tile notification">
-                            <div>
-                                <h2> Music </h2>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="tile is-parent">
-                        <div class="tile is-child custom-tile notification">
-                            <div>
-                                <h2> Digital Skills </h2>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="tile is-parent">
-                        <div class="tile is-child custom-tile notification">
-                            <div>
-                                <a href="{{ url_for('userAccount.feed_by_topic', topic='Math') }}">
-                                <h2> Math </h2>
-                                </a>
-                            </div>
-                        </div>
+    <div class="container mt-6 mb-6">
+        <div class="tile is-ancestor has-text-centered">
+            <div class="tile is-parent">
+                <div class="tile is-child topicTiles is-outlined notification">
+                    <div>
+                        <h2 style="margin-top: 6rem !important;" class="is-size-2 title"> Cooking </h2>
                     </div>
                 </div>
             </div>
-    </section>
+            <div class="tile is-parent">
+                <div class="tile is-child topicTiles is-outlined notification">
+                    <div>
+                        <h2 style="margin-top: 6rem !important;" class="is-size-2 title"> Basic first aid </h2>
+                    </div>
+                </div>
+            </div>
+            <div class="tile is-parent">
+                <div class="tile is-child topicTiles is-outlined notification">
+                    <div>
+                        <h2 style="margin-top: 6rem !important;" class="is-size-2 title"> How to do taxes </h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tile is-ancestor has-text-centered">
+            <div class="tile is-parent">
+                <div class="tile is-child topicTiles is-outlined notification">
+                    <div>
+                        <h2 style="margin-top: 4rem !important;" class="is-size-3 title"> Home repair and maintenance </h2>
+                    </div>
+                </div>
+            </div>
+            <div class="tile is-parent">
+                <div class="tile is-child topicTiles is-outlined notification">
+                    <div>
+                        <h2 style="margin-top: 6rem !important;" class="is-size-3 title"> Communication </h2>
+                    </div>
+                </div>
+            </div>
+            <div class="tile is-parent">
+                <div class="tile is-child topicTiles is-outlined notification">
+                    <div>
+                        <h2 style="margin-top: 5rem !important;" class="is-size-2 title"> New language </h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tile is-ancestor has-text-centered">
+            <div class="tile is-parent">
+                <div class="tile is-child topicTiles is-outlined notification">
+                    <div>
+                        <h2 style="margin-top: 6rem !important;" class="is-size-2 title"> Music </h2>
+                    </div>
+                </div>
+            </div>
+            <div class="tile is-parent">
+                <div class="tile is-child topicTiles is-outlined notification">
+                    <div>
+                        <h2 style="margin-top: 6rem !important;" class="is-size-2 title"> Digital Skills </h2>
+                    </div>
+                </div>
+            </div>
+            <div class="tile is-parent">
+                <div class="tile is-child topicTiles is-outlined notification">
+                    <div>
+                        <a href="{{ url_for('userAccount.feed_by_topic', topic='Math') }}">
+                        <h2 style="margin-top: 6rem !important;" class="is-size-2 title"> Math </h2>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}
