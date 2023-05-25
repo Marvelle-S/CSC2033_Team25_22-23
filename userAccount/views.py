@@ -37,6 +37,16 @@ def feed():
     posts = db.session.query(Blogs, User.first_name, User.last_name).join(User).order_by(desc(Blogs.Entry_ID)).all()
     return render_template('users/feed.html', posts=posts)
 
+
+@userAccount_blueprint.route('/save_post/<int:blog_id>', methods=['GET', 'POST'])
+@login_required
+def save_post(blog_id):
+    post = Blogs.query.get(blog_id)
+    current_user.saved_posts.append(post)
+    db.session.commit()
+
+    return redirect(url_for('userAccount.feed'))
+
 @userAccount_blueprint.route('/feed/<topic>')
 @login_required
 def feed_by_topic(topic):

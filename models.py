@@ -30,6 +30,12 @@ class Blogs(db.Model, UserMixin):
         self.reviews = reviews
 
 
+saved_posts = db.Table(
+    'saved_posts',
+    db.Column('user_id', db.Integer, db.ForeignKey('Users.id'), primary_key=True),
+    db.Column('blog_id', db.Integer, db.ForeignKey('Blogs.Entry_ID'), primary_key=True)
+)
+
 # Model for representing user entries
 class User(db.Model, UserMixin):
     __tablename__ = 'Users'
@@ -48,6 +54,9 @@ class User(db.Model, UserMixin):
     # User Rating Information
     UserReliability = db.Column(db.Float, nullable=False)
     UserRating = db.Column(db.Float, nullable=False)
+
+    # Relationship with saved posts
+    saved_posts = db.relationship('Blogs', secondary='saved_posts', backref=db.backref('users'))
 
     # User event log information
     registered_on = db.Column(db.DateTime, nullable=False)
