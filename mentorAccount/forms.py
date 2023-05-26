@@ -9,12 +9,12 @@ class PreviewForm(FlaskForm):
 
 class PostForm(FlaskForm):
     title = StringField(validators=[DataRequired()])
-    topic = SelectField('Dropdown', choices=[("Math", 'MATH'), ("Pointless", 'Literally Pointless')])
+    topic = SelectField('Dropdown', choices=[("Cooking", 'Cooking'), ("Basic first aid", 'Basic first aid'), ("How to do taxes", 'How to do taxes'), ("Home repair and maintenance", 'Home repair and maintenance'), ("Communication", 'Communication'), ("New language", 'New language'), ("Music", 'Music'), ("Digital Skills", 'Digital Skills'), ("Math", 'Math')])
     body = TextAreaField(validators=[DataRequired()])
     submit = SubmitField()
 
 class PostFormRedirect(FlaskForm):
     title = StringField(validators=[DataRequired()])
-    topic = SelectField('Dropdown', choices=[("Math", 'MATH'), ("Pointless", 'Literally Pointless')])
+    topic = SelectField('Dropdown', choices=[("Cooking", 'Cooking'), ("Basic first aid", 'Basic first aid'), ("How to do taxes", 'How to do taxes'), ("Home repair and maintenance", 'Home repair and maintenance'), ("Communication", 'Communication'), ("New language", 'New language'), ("Music", 'Music'), ("Digital Skills", 'Digital Skills'), ("Math", 'Math')])
     body = TextAreaField(validators=[DataRequired()])
     submit = SubmitField()
