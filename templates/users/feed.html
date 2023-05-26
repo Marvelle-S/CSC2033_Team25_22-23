@@ -9,7 +9,7 @@
                 <article class="media">
                     <div class="media-content">
                         <div class="content">
-                            <a href="{{ url_for('userAccount.view , blog_id={{post.Entry_ID}}') }}"> {{ post.title }}</a>
+                            <a href="{{ url_for('userAccount.view' , blog_id=post.Entry_ID) }}"> {{ post.title }}</a>
                             <p>
                                 <strong> Topic: {{ post.topic }}</strong>
                                 <br>

@@ -170,7 +170,8 @@ def logout():
 def view():
     blog_id = request.args.get('blog_id')
     blog = Blogs.query.get(blog_id)
-    return render_template('users/view.html', blog=blog)
+    user = User.query.get(blog.user_id)
+    return render_template('users/view.html', blog=blog, user=user)
 
 
 @userAccount_blueprint.route('/reset')

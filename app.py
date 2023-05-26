@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, jsonify
 import secrets
 from flask_sqlalchemy import SQLAlchemy
 import os
@@ -88,8 +88,11 @@ def service_unavailable(error):
 
 @app.route('/get_rating', methods=['POST'])
 def get_rating():
+    from database_functions import add_new_raiting
     rating = request.json['rating']
     blog_id = request.json['blog_id']
+    add_new_raiting(current_user.id,int(rating), blog_id)
+    return jsonify({'message': 'Rating submitted successfully'})
 
 
 
