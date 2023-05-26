@@ -1,0 +1,82 @@
+{% extends "basePage.html" %}
+
+{% block content %}
+<head>
+    <title>Blog</title>
+    <style>
+        .rating {
+            unicode-bidi: bidi-override;
+            direction: rtl;
+            text-align: center;
+        }
+
+        .rating input {
+            display: none;
+        }
+
+        .rating label {
+            display: inline-block;
+            font-size: 24px;
+            padding: 5px;
+            color: #ccc;
+            cursor: pointer;
+        }
+
+        .rating label:before {
+            content: '\2605';
+        }
+
+        .rating input:checked ~ label {
+            color: #ffca08;
+        }
+    </style>
+</head>
+<body>
+    <h1>{{ blog.title }}</h1>
+    <h2>Author: {{ blog.user.username }}</h2>
+    <h3>Topic: {{ blog.topic }}</h3>
+    <p>{{ blog.Raw }}</p>
+
+    <h3>Interactions:</h3>
+    <ul>
+        {% for interaction in blog.interactions.split(',') %}
+            <li>{{ get_author_name(interaction) }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Rate this post:</h3>
+    <div class="rating">
+        <input type="radio" name="rating" id="star5" value="5" />
+        <label for="star5"></label>
+        <input type="radio" name="rating" id="star4" value="4" />
+        <label for="star4"></label>
+        <input type="radio" name="rating" id="star3" value="3" />
+        <label for="star3"></label>
+        <input type="radio" name="rating" id="star2" value="2" />
+        <label for="star2"></label>
+        <input type="radio" name="rating" id="star1" value="1" />
+        <label for="star1"></label>
+    </div>
+</body>
+<script>
+  const raitingInput = document.querySelectorAll('input[name="rating"]')
+  raitingInput.forEach(input=>{
+    input.addEventListener('change', ()=>{
+      const rating_value = input.value;
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', '/get_rating');
+      xhr.setRequestHeader('Content-Type', 'application/json');
+       const data = JSON.stringify({
+                rating: ratingValue,
+                blog_id: {{blog.Entry_ID}}
+       });
+       xhr.onreadystatechange = function() {
+                if (xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
+                    //I don't know if we need to handle the response
+                }
+            };
+       xhr.send(data); 
+    })
+  })
+</script>
+{% endblock %}

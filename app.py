@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 import secrets
 from flask_sqlalchemy import SQLAlchemy
 import os
@@ -7,10 +7,12 @@ from flask_login import LoginManager, current_user
 from functools import wraps
 import logging
 
+
 # Creating a custom filter for logging
 class SecurityFilter(logging.Filter):
     def filter(self, record):
         return 'SECURITY' in record.getMessage()
+
 
 # Configuring and adding file logging to the logger
 logger = logging.getLogger()
@@ -22,12 +24,11 @@ formatter = logging.Formatter('%(asctime)s : %(message)s', '%m/%d/%Y %I:%M:%S %p
 file_handler.setFormatter(formatter)
 logger.addHandler(file_handler)
 
-
 # Initialising Flask app and configuring the database in the URI
-#app = Flask(__name__)
-#app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///../database.sqlite3'
-app = Flask(__name__, instance_path='/Users/jennifergrace/PycharmProjects/CSC2033_Team25_22-23/instance')
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:////Users/jennifergrace/PycharmProjects/CSC2033_Team25_22-23/database.sqlite3'
+app = Flask(__name__)
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///../database.sqlite3'
+# app = Flask(__name__, instance_path='/Users/jennifergrace/PycharmProjects/CSC2033_Team25_22-23/instance')
+# app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:////Users/jennifergrace/PycharmProjects/CSC2033_Team25_22-23/database.sqlite3'
 app.config['SECRET_KEY'] = secrets.token_hex(16)
 
 # Initialising the database
@@ -39,13 +40,15 @@ def requires_roles(*roles):
     def wrapper(f):
         @wraps(f)
         def wrapped(*args, **kwargs):
-
             if current_user.UserAccessLevel not in roles:
                 return render_template('errors/403.html')
 
             return f(*args, **kwargs)
+
         return wrapped
+
     return wrapper
+
 
 # Defining a route for home page
 @app.route('/')
@@ -83,6 +86,12 @@ def service_unavailable(error):
     return render_template('error_pages/503.html'), 503
 
 
+@app.route('/get_rating', methods=['POST'])
+def get_rating():
+    rating = request.json['rating']
+    blog_id = request.json['blog_id']
+
+
 
 if __name__ == '__main__':
     # Registering blueprints for different parts of the application
@@ -99,6 +108,7 @@ if __name__ == '__main__':
     login_manager.init_app(app)
 
     from models import User
+
 
     @login_manager.user_loader
     def load_user(id):

@@ -9,11 +9,13 @@
                 <article class="media">
                     <div class="media-content">
                         <div class="content">
-                            <h1> Title: {{ post.title }}</h1>
+                            <a href="{{ url_for('userAccount.view , blog_id={{post.Entry_ID}}') }}"> {{ post.title }}</a>
                             <p>
                                 <strong> Topic: {{ post.topic }}</strong>
                                 <br>
-                                {{ post.Raw }}
+                                Reviews: {{post.reviews}}
+                                <br>
+                                {{post.rating}}/5.0
                                 <br>
                                 <div entry_id="navbarMenuHeroA" class="navbar-menu">
                                     <div class="navbar-start">

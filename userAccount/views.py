@@ -27,7 +27,7 @@ def profile():
 
 @userAccount_blueprint.route('/account')
 def account():
-    #return render_template('users/account.html', name="PLACEHOLDER")
+    # return render_template('users/account.html', name="PLACEHOLDER")
     return render_template('student/student_profile.html')
 
 
@@ -37,12 +37,13 @@ def feed():
     posts = db.session.query(Blogs, User.first_name, User.last_name).join(User).order_by(desc(Blogs.Entry_ID)).all()
     return render_template('users/feed.html', posts=posts)
 
+
 @userAccount_blueprint.route('/feed/<topic>')
 @login_required
 def feed_by_topic(topic):
-    posts = db.session.query(Blogs, User.first_name, User.last_name).join(User).filter(Blogs.topic == topic).order_by(desc(Blogs.Entry_ID)).all()
+    posts = db.session.query(Blogs, User.first_name, User.last_name).join(User).filter(Blogs.topic == topic).order_by(
+        desc(Blogs.Entry_ID)).all()
     return render_template('users/feed.html', posts=posts)
-
 
 
 @userAccount_blueprint.route('/student_homepage')
@@ -108,11 +109,13 @@ def login():
             session['authentication_attempts'] += 1
 
             if session.get('authentication_attempts') >= 3:
-                flash(Markup('Number of incorrect login attempts exceeded. Please click <a href="/reset">here</a> to reset. '))
+                flash(Markup(
+                    'Number of incorrect login attempts exceeded. Please click <a href="/reset">here</a> to reset. '))
 
                 return render_template('users/login.html')
 
-            flash('Please check your login details and try again, {} login attempts remaining'.format(3 - session.get('authentication_attempts')))
+            flash('Please check your login details and try again, {} login attempts remaining'.format(
+                3 - session.get('authentication_attempts')))
             return render_template('users/login.html', form=form)
         else:
             login_user(user)
@@ -153,6 +156,14 @@ def browsetopic():
 def logout():
     logout_user()
     return redirect(url_for('index'))
+
+
+@userAccount_blueprint.route('/view', methods=['GET', 'POST'])
+@login_required
+def view():
+    blog_id = request.args.get('blog_id')
+    blog = Blogs.query.get(blog_id)
+    return render_template('users/view.html', blog=blog)
 
 
 @userAccount_blueprint.route('/reset')

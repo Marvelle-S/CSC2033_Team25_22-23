@@ -21,13 +21,16 @@ class Blogs(db.Model, UserMixin):
     # Rating and review fields
     rating = db.Column(db.Float, nullable=False)
     reviews = db.Column(db.Integer, nullable=False)
-    def __init__(self, Raw, user_id, topic,title,raiting,reviews):
+
+    interactions = db.Column(db.Text)
+    def __init__(self, Raw, user_id, topic,title,raiting,reviews,interactions):
         self.Raw = Raw
         self.user_id = user_id
         self.topic = topic
         self.title = title
         self.rating = raiting
         self.reviews = reviews
+        self.interactions = interactions
 
 
 # Model for representing user entries
