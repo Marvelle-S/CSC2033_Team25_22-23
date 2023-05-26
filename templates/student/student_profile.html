@@ -45,7 +45,7 @@
                 </div>
             </div>
             <div class="column mt-6">
-                <p style="white-space: nowrap;" class="title has-text-primary">[User's name]</p>
+                <p style="white-space: nowrap;" class="title has-text-primary">{{ current_user.first_name}} {{ current_user.last_name }}</p>
                 <p class="subtitle has-text-primary">Student</p>
             </div>
         </div>
@@ -54,24 +54,21 @@
         </strong></p>
     </div>
     <div class="container mt-4">
-        <div class="tile-grid">
-            <div class="custom-tile notification has-text-black"><strong>Topic:</strong>
-                <a href="#">Post 1</a>
-            </div>
-            <div class="custom-tile notification has-text-black"><strong>Topic:</strong>
-                <a href="#">Post 2</a>
-            </div>
-            <div class="custom-tile notification has-text-black"><strong>Topic:</strong>
-                <a href="#">Post 3</a>
-            </div>
-            <div class="custom-tile notification has-text-black"><strong>Topic:</strong>
-                <a href="#">Post 2</a>
-            </div>
-        </div>
+        {% if current_user.saved_posts %}
+            {% for post in current_user.saved_posts %}
+                <div class="saved-post notification has-text-black">
+                    <strong>Topic:</strong>
+                    <a href="{{ url_for('userAccount.feed', blog_id=post.Entry_ID) }}">{{ post.topic }}</a>
+                    <br>
+                    <strong>Title:</strong> {{ post.title }}
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No saved posts yet.</p>
+        {% endif %}
     </div>
 </section>
 
 {% endblock %}
-
 
 

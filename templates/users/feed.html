@@ -23,6 +23,9 @@
                                         {% if current_user.UserAccessLevel == 3 %}
                                         <a class="navbar-item" href="{{ url_for('mentor.delete', entry_id=post.Entry_ID) }}">Delete</a>
                                         {% endif %}
+                                        {% if current_user.UserAccessLevel == 0 %}
+                                        <a class="navbar-item" href="{{ url_for('userAccount.save_post', blog_id=post.Entry_ID) }}">Save</a>
+                                        {% endif %}
                                     </div>
                                 </div>
                             </p>
