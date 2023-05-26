@@ -20,7 +20,11 @@ def profile():
     if user_role == 0:
         return render_template('student/student_profile.html')
     elif user_role == 1:
-        return render_template('mentor/mentor_profile.html')
+        mentor_id = current_user.id
+        print("Mentor ID:", mentor_id)
+        mentor_posts = Blogs.query.filter_by(user_id=mentor_id).all()
+        print("Mentor Posts:", mentor_posts)
+        return render_template('mentor/mentor_profile.html', mentor_posts=mentor_posts)
 
     return render_template('users/profile.html', name="PLACEHOLDER")
 
