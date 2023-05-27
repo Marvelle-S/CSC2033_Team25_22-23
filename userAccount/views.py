@@ -49,7 +49,7 @@ def save_post(blog_id):
     current_user.saved_posts.append(post)
     db.session.commit()
 
-    return redirect(url_for('userAccount.feed'))
+    return redirect(url_for('userAccount.profile'))
 
 @userAccount_blueprint.route('/feed/<topic>')
 @login_required

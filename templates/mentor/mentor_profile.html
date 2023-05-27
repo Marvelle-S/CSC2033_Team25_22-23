@@ -57,10 +57,12 @@
         {% if mentor_posts %}
             {% for post in mentor_posts %}
                 <div class="saved-post notification has-text-black">
+                    <a href="{{ url_for('userAccount.view' , blog_id=post.Entry_ID) }}">
                     <strong>Topic:</strong>
-                    <a href="{{ url_for('userAccount.feed', blog_id=post.Entry_ID) }}">{{ post.topic }}</a>
+                    {{ post.topic }}
                     <br>
                     <strong>Title:</strong> {{ post.title }}
+                    </a>
                 </div>
             {% endfor %}
         {% else %}

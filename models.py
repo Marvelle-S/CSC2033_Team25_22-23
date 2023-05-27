@@ -100,3 +100,17 @@ def init_db():
         #adminAccount.password = bcrypt.hashpw(adminAccount.password.encode('utf-8'), bcrypt.gensalt())
         db.session.add(adminAccount)
         db.session.commit()
+
+        import mock_data
+
+        # Create mock users
+        users = mock_data.create_mock_users()
+        db.session.add_all(users)
+        db.session.commit()
+
+        # Create mock blogs
+        blogs = mock_data.create_mock_blogs(users)
+        db.session.add_all(blogs)
+        db.session.commit()
+
+
