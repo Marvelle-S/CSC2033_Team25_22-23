@@ -30,6 +30,9 @@ app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///../database.sqlite3'
 # app = Flask(__name__, instance_path='/Users/jennifergrace/PycharmProjects/CSC2033_Team25_22-23/instance')
 # app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:////Users/jennifergrace/PycharmProjects/CSC2033_Team25_22-23/database.sqlite3'
 app.config['SECRET_KEY'] = secrets.token_hex(16)
+app.config['RECAPTCHA_PUBLIC_KEY'] = '6Lf41H4iAAAAALCDw0esznqOX1-uxAKABhCYQ51_'
+app.config['RECAPTCHA_PRIVATE_KEY'] = '6Lf41H4iAAAAALw_t1vVYYcr9fUvBkqR7yjZqCwN'
+
 
 # Initialising the database
 db.init_app(app)
