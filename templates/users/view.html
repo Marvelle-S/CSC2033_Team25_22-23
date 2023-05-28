@@ -4,6 +4,16 @@
 <head>
     <title>Blog</title>
     <style>
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            height: 100vh;
+            text-align: center;
+            padding: 20px;
+        }
+
         .rating {
             unicode-bidi: bidi-override;
             direction: rtl;
@@ -29,47 +39,64 @@
         .rating input:checked ~ label {
             color: #ffca08;
         }
+
+        .title-strong {
+            font-weight: bold;
+        }
+
+        .blog-content {
+            margin-top: 20px;
+            text-align: left;
+        }
+        .edit_button{
+            color:black;
+        }
     </style>
 </head>
 <body>
-    <h1>{{ blog.title }}</h1>
-    <h2>Author: {{user.first_name}}</h2>
-    <h3>Topic: {{ blog.topic }}</h3>
-    {{ blog.Raw | safe }}
+    <div class="content-wrapper">
+        <h1><strong class="title-strong">{{ blog.title }}</strong></h1>
+        <h2>Author: {{ user.first_name }}</h2>
+        <h3>Topic: {{ blog.topic }}</h3>
+        <div class="blog-content">{{ blog.Raw | safe }}</div>
 
-    <h3>Rate this post:</h3>
-    <div class="rating">
-        <input type="radio" name="rating" id="star5" value=5 />
-        <label for="star5"></label>
-        <input type="radio" name="rating" id="star4" value=4 />
-        <label for="star4"></label>
-        <input type="radio" name="rating" id="star3" value=3 />
-        <label for="star3"></label>
-        <input type="radio" name="rating" id="star2" value=2 />
-        <label for="star2"></label>
-        <input type="radio" name="rating" id="star1" value=1 />
-        <label for="star1"></label>
+        <h3>Rate this post:</h3>
+        <div class="rating">
+            <input type="radio" name="rating" id="star5" value=5 />
+            <label for="star5"></label>
+            <input type="radio" name="rating" id="star4" value=4 />
+            <label for="star4"></label>
+            <input type="radio" name="rating" id="star3" value=3 />
+            <label for="star3"></label>
+            <input type="radio" name="rating" id="star2" value=2 />
+            <label for="star2"></label>
+            <input type="radio" name="rating" id="star1" value=1 />
+            <label for="star1"></label>
+        </div>
+        {% if current_user.UserAccessLevel == 3 or current_user.id == blog.user_id %}
+        <a href="{{ url_for('mentor.edit_post', post_id=blog.Entry_ID) }}", class="edit_button">Edit button</a>
+        {% endif %}
     </div>
 </body>
 <script>
-  const raitingInput = document.querySelectorAll('input[name="rating"]')
-  raitingInput.forEach(input=>{
-    input.addEventListener('change', ()=>{
+  const ratingInput = document.querySelectorAll('input[name="rating"]');
+  ratingInput.forEach(input => {
+    input.addEventListener('change', () => {
       const rating_value = input.value;
       const xhr = new XMLHttpRequest();
       xhr.open('POST', '/get_rating');
       xhr.setRequestHeader('Content-Type', 'application/json');
-       const data = JSON.stringify({
-                rating: rating_value,
-                blog_id: {{blog.Entry_ID}}
-       });
-       xhr.onreadystatechange = function() {
-                if (xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
-                    //I don't know if we need to handle the response
-                }
-            };
-       xhr.send(data);
-    })
-  })
+      const data = JSON.stringify({
+        rating: rating_value,
+        blog_id: {{ blog.Entry_ID }}
+      });
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
+            //I don't know if we need to handle the response
+        }
+      };
+      xhr.send(data);
+    });
+  });
 </script>
 {% endblock %}

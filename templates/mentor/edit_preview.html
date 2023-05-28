@@ -1,0 +1,31 @@
+{% extends "basePage.html" %}
+
+{% block content %}
+    <div class="column is-6 is-offset-3">
+        <h3 class="title is-3">Post Preview</h3>
+        <div class="box">
+            <h4 class="title is-4">{{ title }}</h4>
+            <p><strong>Topic:</strong> {{ topic }}</p>
+
+
+
+            {{ raw | safe }}
+
+
+
+
+            <form method="POST">
+
+                <input type="hidden" name="title" value="{{ title }}">
+                <input type="hidden" name="topic" value="{{ topic }}">
+                <input type="hidden" name="body" value="{{ body }}">
+
+                <div>
+                    {{ form.csrf_token() }}
+                    {{ form.submit(class="button is-info") }}
+                    <a href="{{ url_for('mentor.edit_post', post_id=post_id) }}">Edit</a>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}

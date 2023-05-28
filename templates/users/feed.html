@@ -13,24 +13,25 @@
                                 <strong>{{ post.title }}</strong>
                             </a>
                             <p>
-                                <strong> Topic: {{ post.topic }}</strong>
+                                <strong>Topic: {{ post.topic }}</strong>
                                 <br>
-                                Reviews: {{post.reviews}}
+                                Reviews: {{ post.reviews }}
                                 <br>
-                                {{post.rating}}/5.0
-                                <br>
-                                <div entry_id="navbarMenuHeroA" class="navbar-menu">
-                                    <div class="navbar-start">
-                                        <p>Created by: {{ first_name }} {{ last_name }}</p>
-                                        {% if current_user.UserAccessLevel == 3 or current_user.id == post.user_id%}
+                                {{ post.rating }}/5.0
+                            </p>
+                            <p>Created by: {{ first_name }} {{ last_name }}</p>
+                            <div entry_id="navbarMenuHeroA" class="navbar-menu">
+                                <div class="navbar-start">
+                                    <p>
+                                        {% if current_user.UserAccessLevel == 3 or current_user.id == post.user_id %}
                                         <a class="navbar-item" href="{{ url_for('mentor.delete', entry_id=post.Entry_ID) }}">Delete</a>
                                         {% endif %}
                                         {% if current_user.UserAccessLevel == 0 %}
                                         <a class="navbar-item" href="{{ url_for('userAccount.save_post', blog_id=post.Entry_ID) }}">Save</a>
                                         {% endif %}
-                                    </div>
+                                    </p>
                                 </div>
-                            </p>
+                            </div>
                         </div>
                     </div>
                 </article>
@@ -39,4 +40,3 @@
     </div>
 
 {% endblock %}
-

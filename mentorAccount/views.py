@@ -1,10 +1,10 @@
 from flask import render_template, Blueprint, request, redirect, url_for, flash
-from mentorAccount.forms import PostForm, PreviewForm
+from mentorAccount.forms import PostForm, PreviewForm, EditForm, EditPreview
 from flask_login import login_user, logout_user, login_required, current_user
 from app import requires_roles
 from app import db
 from models import Blogs
-from database_functions import create_new_blog
+from database_functions import create_new_blog, Edit_post
 import userAccount
 
 mentor_blueprint = Blueprint('mentor', __name__, template_folder='templates')
@@ -90,6 +90,7 @@ def preview_post():
     print("Not submitted")
     return render_template('mentor/preview.html', title=title, topic=topic, body=body, form=form)
 
+
 @mentor_blueprint.route('/<int:entry_id>/delete')
 @login_required
 @requires_roles(3)
@@ -100,3 +101,33 @@ def delete(entry_id):
     return redirect(url_for('userAccount.feed'))
 
 
+@mentor_blueprint.route('/edit_preview', methods=['GET', 'POST'])
+def edit_preview():
+    form = EditPreview()
+    raw = request.args.get('raw')
+    title = request.args.get("title")
+    topic = request.args.get("topic")
+    post_id = request.args.get("post_id")
+    if form.validate_on_submit():
+        Edit_post(post_id, title, raw, topic)
+        return redirect(url_for("mentor.mentor_homepage"))
+    return render_template('mentor/edit_preview.html', form=form, raw=raw, title=title, topic=topic, post_id=post_id)
+
+
+@mentor_blueprint.route('/edit', methods=['GET', 'POST'])
+@login_required
+@requires_roles(1)
+def edit_post():
+    post_id = request.args.get('post_id')
+    post = Blogs.query.get(post_id)
+    form = EditForm()
+    form.title.data = post.title
+    form.topic.data = post.topic
+    form.body.data = post.Raw
+    if form.validate_on_submit():
+        title = request.form.get('title')
+        topic = request.form.get('topic')
+        body = request.form.get('body')
+        return redirect(url_for('mentor.edit_preview', raw=body, title=title,
+                                topic=topic, post_id=post_id))
+    return render_template('mentor/edit.html', form=form, post_id=post_id)

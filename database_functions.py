@@ -63,6 +63,7 @@ def add_new_raiting(user_id,review , blog_id, ):
         db.session.commit()
         set_new_blog_raiting(blog_id)
 
+
 def retreive_raiting_by_id(blog_id):
     rating = 0.0
     review_number = 0
@@ -71,3 +72,16 @@ def retreive_raiting_by_id(blog_id):
         rating = entry.rating
         review_number = entry.reviews
     return rating, review_number
+
+
+def Edit_post(blog_id, title, raw, topic):
+    with app.app_context():
+        entry = Blogs.query.get(blog_id)
+        entry.title = title
+        entry.raw = raw
+        entry.topic = topic
+        db.session.commit()
+
+
+
+
