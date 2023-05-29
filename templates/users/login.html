@@ -15,6 +15,7 @@
             {% endwith %}
             {% if form %}
                 <form method="POST">
+                {# Designed form input in line with design templatye discussed and created prior - Marvelle #}
                     <div style="margin-top: 5rem !important" class="field">
                         {{ form.csrf_token() }}
                         <div class="control">
