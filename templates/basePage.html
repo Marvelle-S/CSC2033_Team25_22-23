@@ -15,7 +15,7 @@
 
 <body>
 <!-- CSS custom styling script for fonts and table management across all the pages
-Primary = Staple Dark Green, Link = Staple Lime, Warning = Maple orange -->
+Primary = Staple Dark Green, Link = Staple Lime, Warning = Maple orange - Marvelle-->
     <style>
         .table {
             margin-left: auto;
@@ -41,7 +41,7 @@ Primary = Staple Dark Green, Link = Staple Lime, Warning = Maple orange -->
 
                    <div class="navbar-brand">
 
-                        <!-- Top Left -->
+                        <!-- Top Left Logo implementation - Marvelle -->
                        <div id="navbarMenuHeroA" class="navbar-menu">
                           <div class="navbar-end">
                             <a href="{{ url_for('index') }}" class="navbar-item">
@@ -50,7 +50,7 @@ Primary = Staple Dark Green, Link = Staple Lime, Warning = Maple orange -->
                           </div>
                        </div>
 
-                       <!-- Spacing Hotbar -->
+                       <!-- Spacing Hotbar  - Marvelle -->
                       <span class="navbar-burger" data-target="navbarMenuHeroA">
                         <span></span>
                         <span></span>
@@ -58,7 +58,7 @@ Primary = Staple Dark Green, Link = Staple Lime, Warning = Maple orange -->
                       </span>
 
                     </div>
-                    <!-- Hotbar options -->
+                    <!-- Hotbar options - Jennifer -->
                     <div id="navbarMenuHeroB" class="navbar-menu">
                         <div class="navbar-end">
                             {% if current_user.is_anonymous %}
@@ -95,6 +95,7 @@ Primary = Staple Dark Green, Link = Staple Lime, Warning = Maple orange -->
 
     </section>
 
+    {# Other page content starts here - Marvelle #}
     {% block content %}
     {% endblock %}
 
