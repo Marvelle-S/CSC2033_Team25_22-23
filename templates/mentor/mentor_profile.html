@@ -63,6 +63,9 @@
                     <br>
                     <strong>Title:</strong> {{ post.title }}
                     </a>
+                    {% if current_user.UserAccessLevel == 3 or current_user.id == post.user_id %}
+                        <a class="navbar-item" href="{{ url_for('mentor.delete', entry_id=post.Entry_ID) }}">Delete</a>
+                    {% endif %}
                 </div>
             {% endfor %}
         {% else %}

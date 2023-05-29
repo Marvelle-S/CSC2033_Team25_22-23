@@ -93,11 +93,11 @@ def preview_post():
 
 @mentor_blueprint.route('/<int:entry_id>/delete')
 @login_required
-@requires_roles(3)
 def delete(entry_id):
     Blogs.query.filter_by(Entry_ID=entry_id).delete()
     db.session.commit()
-
+    if current_user.UserAccessLevel == 1:
+        return redirect(url_for('userAccount.profile'))
     return redirect(url_for('userAccount.feed'))
 
 
