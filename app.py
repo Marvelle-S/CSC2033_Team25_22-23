@@ -59,10 +59,16 @@ def index():
     return render_template('main/index.html')
 
 
-# Handling unauthorized access error
-@app.errorhandler(403)
+# Handling bad request error
+@app.errorhandler(400)
 def forbidden(error):
-    return render_template('error_pages/403.html'), 403
+    return render_template('error_pages/400.html'), 400
+
+
+# Handling unauthorized access error
+@app.errorhandler(401)
+def forbidden(error):
+    return render_template('error_pages/401.html'), 401
 
 
 # Handling forbidden access error
