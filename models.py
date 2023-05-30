@@ -54,8 +54,8 @@ class User(db.Model, UserMixin):
 
     # User authentication information
     email = db.Column(db.String(100), nullable=False)
-    first_name = db.Column(db.String(100), nullable=False, unique=True)
-    last_name = db.Column(db.String(100), nullable=False, unique=True)
+    first_name = db.Column(db.String(100), nullable=False)
+    last_name = db.Column(db.String(100), nullable=False)
     password = db.Column(db.String(100), nullable=False)
 
     # User Rating Information
