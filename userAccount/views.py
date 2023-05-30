@@ -29,34 +29,39 @@ def profile():
     return render_template('users/profile.html', name="PLACEHOLDER")
 
 
-@userAccount_blueprint.route('/account')
-def account():
-    #return render_template('users/account.html', name="PLACEHOLDER")
-    return render_template('student/student_profile.html')
-
-
 @userAccount_blueprint.route('/feed')
 @login_required
 def feed():
+    # Retrieve blog posts along with the corresponding user's first name and last name, ordered by entry ID in descending order
     posts = db.session.query(Blogs, User.first_name, User.last_name).join(User).order_by(desc(Blogs.Entry_ID)).all()
+
+    # Render the feed.html template, passing the posts data to the template
     return render_template('users/feed.html', posts=posts)
 
 
 @userAccount_blueprint.route('/save_post/<int:blog_id>', methods=['GET', 'POST'])
 @login_required
 def save_post(blog_id):
+    # Retrieve the blog post with the given blog_id from the database
     post = Blogs.query.get(blog_id)
+    # Add the post to the list of saved posts for the current user
     current_user.saved_posts.append(post)
+    # Commit the changes to the database
     db.session.commit()
 
+    # Redirect the user to the profile page
     return redirect(url_for('userAccount.profile'))
+
 
 @userAccount_blueprint.route('/feed/<topic>')
 @login_required
 def feed_by_topic(topic):
-    posts = db.session.query(Blogs, User.first_name, User.last_name).join(User).filter(Blogs.topic == topic).order_by(desc(Blogs.Entry_ID)).all()
+    # Retrieve blog posts with the given topic, along with the corresponding user's first name and last name
+    # Filter the posts based on the topic and order them by entry ID in descending order
+    posts = db.session.query(Blogs, User.first_name, User.last_name).join(User).filter(
+            Blogs.topic == topic).order_by(desc(Blogs.Entry_ID)).all()
+    # Render the feed.html template, passing the posts data to the template
     return render_template('users/feed.html', posts=posts)
-
 
 
 @userAccount_blueprint.route('/student_homepage')

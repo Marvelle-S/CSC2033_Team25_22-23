@@ -14,25 +14,13 @@ mentor_blueprint = Blueprint('mentor', __name__, template_folder='templates')
 @login_required
 @requires_roles(1)
 def create():
-    # t = request.args.get('t')
-    # tt = request.args.get('tt')
-    # b = request.args.get('b')
     form = PostForm()
-    # form.title.data = t
-    # form.topic.data = tt
-    # form.body.data = b
 
     if form.validate_on_submit():
         title = request.form.get('title')
         topic = request.form.get('topic')
         body = request.form.get('body')
         return redirect(url_for('mentor.preview_post', title=title, topic=topic, body=body))
-
-    # if form.errors:
-    #    form.errors.clear()
-    #    for field, errors in form.errors.items():
-    #        for error in errors:
-    #            print(f"Error in field '{field}': {error}")
 
     return render_template('mentor/create.html', form=form)
 
@@ -94,10 +82,13 @@ def preview_post():
 @mentor_blueprint.route('/<int:entry_id>/delete')
 @login_required
 def delete(entry_id):
+    # Delete the blog entry with the given Blog id from the database
     Blogs.query.filter_by(Entry_ID=entry_id).delete()
     db.session.commit()
+    # If the current user is a mentor, redirect to their profile upon deletion
     if current_user.UserAccessLevel == 1:
         return redirect(url_for('userAccount.profile'))
+
     return redirect(url_for('userAccount.feed'))
 
 

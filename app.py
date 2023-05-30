@@ -33,7 +33,6 @@ app.config['SECRET_KEY'] = secrets.token_hex(16)
 app.config['RECAPTCHA_PUBLIC_KEY'] = '6Lf41H4iAAAAALCDw0esznqOX1-uxAKABhCYQ51_'
 app.config['RECAPTCHA_PRIVATE_KEY'] = '6Lf41H4iAAAAALw_t1vVYYcr9fUvBkqR7yjZqCwN'
 
-
 # Initialising the database
 db.init_app(app)
 
@@ -104,7 +103,6 @@ def get_rating():
     return jsonify({'message': 'Rating submitted successfully'})
 
 
-
 if __name__ == '__main__':
     # Registering blueprints for different parts of the application
     from admin.views import admin_blueprint
@@ -115,15 +113,19 @@ if __name__ == '__main__':
     app.register_blueprint(userAccount_blueprint)
     app.register_blueprint(mentor_blueprint)
 
+    # Create an instance of LoginManager
     login_manager = LoginManager()
+    # Set the login view to redirect users to the 'userAccount.login' route if they are not authenticated
     login_manager.login_view = 'userAccount.login'
+    # Initialize the LoginManager with the Flask app
     login_manager.init_app(app)
 
     from models import User
 
-
+    # Define the user loader function for LoginManager
     @login_manager.user_loader
     def load_user(id):
+        # Load and return the User object for the given user ID
         return User.query.get(int(id))
 
 
