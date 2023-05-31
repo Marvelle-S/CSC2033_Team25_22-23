@@ -80,22 +80,23 @@
 </body>
 <script>
   const ratingInput = document.querySelectorAll('input[name="rating"]');
+  //get all objects with the name rating
   ratingInput.forEach(input => {
-    input.addEventListener('change', () => {
-      const rating_value = input.value;
-      const xhr = new XMLHttpRequest();
-      xhr.open('POST', '/get_rating');
+    input.addEventListener('change', () => { // for each rating object add the following event listener
+      const rating_value = input.value; // get the value of the raiting object
+      const xhr = new XMLHttpRequest(); // create a new xml request
+      xhr.open('POST', '/get_rating'); // reference the /get_raiting post request created in app.py
       xhr.setRequestHeader('Content-Type', 'application/json');
-      const data = JSON.stringify({
+      const data = JSON.stringify({ // convert the data to a Json string
         rating: rating_value,
         blog_id: {{ blog.Entry_ID }}
       });
       xhr.onreadystatechange = function() {
         if (xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
-            //I don't know if we need to handle the response
+            //This will handle any information passed back from app.py
         }
       };
-      xhr.send(data);
+      xhr.send(data); // send the post request
     });
   });
 </script>

@@ -4,6 +4,7 @@ from flask_login import UserMixin
 import bcrypt
 from datetime import datetime
 
+
 # Model for representing blog entries
 class Blogs(db.Model, UserMixin):
     __tablename__ = 'Blogs'
@@ -23,6 +24,7 @@ class Blogs(db.Model, UserMixin):
     reviews = db.Column(db.Integer, nullable=False)
 
     interactions = db.Column(db.Text)
+
     def __init__(self, Raw, user_id, topic,title,raiting,reviews,interactions):
         self.Raw = Raw
         self.user_id = user_id
@@ -33,11 +35,13 @@ class Blogs(db.Model, UserMixin):
         self.interactions = interactions
 
 
+# Define a many-to-many association table for saved posts
 saved_posts = db.Table(
     'saved_posts',
     db.Column('user_id', db.Integer, db.ForeignKey('Users.id'), primary_key=True),
     db.Column('blog_id', db.Integer, db.ForeignKey('Blogs.Entry_ID'), primary_key=True)
 )
+
 
 # Model for representing user entries
 class User(db.Model, UserMixin):
@@ -50,8 +54,8 @@ class User(db.Model, UserMixin):
 
     # User authentication information
     email = db.Column(db.String(100), nullable=False)
-    first_name = db.Column(db.String(100), nullable=False, unique=True)
-    last_name = db.Column(db.String(100), nullable=False, unique=True)
+    first_name = db.Column(db.String(100), nullable=False)
+    last_name = db.Column(db.String(100), nullable=False)
     password = db.Column(db.String(100), nullable=False)
 
     # User Rating Information
@@ -79,7 +83,6 @@ class User(db.Model, UserMixin):
         self.last_login = None
 
 
-
 # Initialise the database
 def init_db():
     with app.app_context():
@@ -97,7 +100,6 @@ def init_db():
             UserRating=0.0
             )
 
-        #adminAccount.password = bcrypt.hashpw(adminAccount.password.encode('utf-8'), bcrypt.gensalt())
         db.session.add(adminAccount)
         db.session.commit()
 

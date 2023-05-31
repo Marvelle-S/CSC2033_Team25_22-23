@@ -17,7 +17,7 @@ class SecurityFilter(logging.Filter):
 # Configuring and adding file logging to the logger
 logger = logging.getLogger()
 logger.setLevel(logging.DEBUG)
-file_handler = logging.FileHandler('LifeED.log', 'a')
+file_handler = logging.FileHandler('/Users/jennifergrace/PycharmProjects/CSC2033_Team25_22-23_1/LifeED.log', 'a')
 file_handler.setLevel(logging.WARNING)
 file_handler.addFilter(SecurityFilter())
 formatter = logging.Formatter('%(asctime)s : %(message)s', '%m/%d/%Y %I:%M:%S %p')
@@ -25,14 +25,13 @@ file_handler.setFormatter(formatter)
 logger.addHandler(file_handler)
 
 # Initialising Flask app and configuring the database in the URI
-app = Flask(__name__)
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///../database.sqlite3'
-# app = Flask(__name__, instance_path='/Users/jennifergrace/PycharmProjects/CSC2033_Team25_22-23/instance')
-# app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:////Users/jennifergrace/PycharmProjects/CSC2033_Team25_22-23/database.sqlite3'
+#app = Flask(__name__)
+#app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///../database.sqlite3'
+app = Flask(__name__, instance_path='/Users/jennifergrace/PycharmProjects/CSC2033_Team25_22-23_1/instance')
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:////Users/jennifergrace/PycharmProjects/CSC2033_Team25_22-23_1/database.sqlite3'
 app.config['SECRET_KEY'] = secrets.token_hex(16)
 app.config['RECAPTCHA_PUBLIC_KEY'] = '6Lf41H4iAAAAALCDw0esznqOX1-uxAKABhCYQ51_'
 app.config['RECAPTCHA_PRIVATE_KEY'] = '6Lf41H4iAAAAALw_t1vVYYcr9fUvBkqR7yjZqCwN'
-
 
 # Initialising the database
 db.init_app(app)
@@ -94,15 +93,17 @@ def internal_error(error):
 def service_unavailable(error):
     return render_template('error_pages/503.html'), 503
 
-
+#gets the raiting from a post request and adds the raiting to the databse
 @app.route('/get_rating', methods=['POST'])
 def get_rating():
     from database_functions import add_new_raiting
+    # Getting the raiting value from the post request
     rating = request.json['rating']
+    # Getting the id of the blog from the post request
     blog_id = request.json['blog_id']
+    # Adding the raiting to the db
     add_new_raiting(current_user.id,int(rating), blog_id)
     return jsonify({'message': 'Rating submitted successfully'})
-
 
 
 if __name__ == '__main__':
@@ -115,15 +116,19 @@ if __name__ == '__main__':
     app.register_blueprint(userAccount_blueprint)
     app.register_blueprint(mentor_blueprint)
 
+    # Create an instance of LoginManager
     login_manager = LoginManager()
+    # Set the login view to redirect users to the 'userAccount.login' route if they are not authenticated
     login_manager.login_view = 'userAccount.login'
+    # Initialize the LoginManager with the Flask app
     login_manager.init_app(app)
 
     from models import User
 
-
+    # Define the user loader function for LoginManager
     @login_manager.user_loader
     def load_user(id):
+        # Load and return the User object for the given user ID
         return User.query.get(int(id))
 
 
